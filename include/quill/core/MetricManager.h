@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -29,9 +31,8 @@ public:
   /***/
   QUILL_EXPORT static MetricManager& instance() noexcept
   {
-    static MetricManager instance;
-    return instance;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Creates a new metric.
@@ -42,19 +43,8 @@ public:
   QUILL_NODISCARD MetricMetadata const* create_metric(std::string const& metric_key, std::string const& metric_name,
                                                       std::vector<MetricLabel> const& labels)
   {
-    _validate_key_and_name(metric_key, metric_name);
-
-    LockGuard const lock{_spinlock};
-
-    if (_find_metric(metric_key))
-    {
-      QUILL_THROW(QuillError{"Metric with key \"" + metric_key +
-                             "\" already exists. Use create_or_get_metric() if you want "
-                             "to retrieve the existing metric metadata pointer."});
-    }
-
-    return _insert_metric(metric_key, metric_name, labels);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the metric with `metric_key`, creating it from the supplied arguments if it does not
@@ -71,36 +61,16 @@ public:
                                                              std::string const& metric_name,
                                                              std::vector<MetricLabel> const& labels)
   {
-    _validate_key_and_name(metric_key, metric_name);
-
-    LockGuard const lock{_spinlock};
-
-    MetricMetadata const* metric_metadata = _find_metric(metric_key);
-
-    if (!metric_metadata)
-    {
-      metric_metadata = _insert_metric(metric_key, metric_name, labels);
-    }
-
-    return metric_metadata;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the metric with `metric_key`. Throws if no such metric exists.
    */
   QUILL_NODISCARD MetricMetadata const* get_metric(std::string const& metric_key)
   {
-    LockGuard const lock{_spinlock};
-
-    MetricMetadata const* metric_metadata = _find_metric(metric_key);
-
-    if (!metric_metadata)
-    {
-      QUILL_THROW(QuillError{"Metric with key \"" + metric_key + "\" does not exist"});
-    }
-
-    return metric_metadata;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   MetricManager() = default;
@@ -109,44 +79,21 @@ private:
   /***/
   static void _validate_key_and_name(std::string const& metric_key, std::string const& metric_name)
   {
-    if (metric_name.empty())
-    {
-      QUILL_THROW(QuillError{"Metric name must not be empty"});
-    }
-
-    if (metric_key.empty())
-    {
-      QUILL_THROW(QuillError{"Metric key must not be empty"});
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD MetricMetadata const* _insert_metric(std::string const& metric_key, std::string const& metric_name,
                                                        std::vector<MetricLabel> const& labels)
   {
-    auto insert_it = std::lower_bound(_metrics.begin(), _metrics.end(), metric_key,
-                                      [](std::unique_ptr<MetricMetadata> const& elem, std::string const& target)
-                                      { return elem->metric_key() < target; });
-
-    insert_it = _metrics.insert(insert_it, std::make_unique<MetricMetadata>(metric_key, metric_name, labels));
-
-    return insert_it->get();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD MetricMetadata const* _find_metric(std::string const& metric_key) const noexcept
   {
-    auto search_it = std::lower_bound(_metrics.begin(), _metrics.end(), metric_key,
-                                      [](std::unique_ptr<MetricMetadata> const& elem, std::string const& target)
-                                      { return elem->metric_key() < target; });
-
-    if (search_it != _metrics.end() && (*search_it)->metric_key() == metric_key)
-    {
-      return search_it->get();
-    }
-
-    return nullptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::vector<std::unique_ptr<MetricMetadata>> _metrics;

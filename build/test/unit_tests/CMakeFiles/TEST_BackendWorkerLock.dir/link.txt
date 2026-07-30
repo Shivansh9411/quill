@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_BackendWorkerLock.dir/BackendWorkerLockTest.cpp.o -o ../../build/test/TEST_BackendWorkerLock  ../misc/libquill_test_common.a 

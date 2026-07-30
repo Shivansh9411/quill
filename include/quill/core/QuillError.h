@@ -1,3 +1,4 @@
+#include <stdexcept>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -48,10 +49,16 @@ QUILL_BEGIN_EXPORT
 class QuillError : public std::exception
 {
 public:
-  explicit QuillError(std::string s) : _error(static_cast<std::string&&>(s)) {}
-  explicit QuillError(char const* s) : _error(s) {}
+  explicit QuillError(std::string s) : _error(static_cast<std::string&&>(s)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  explicit QuillError(char const* s) : _error(s) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD char const* what() const noexcept override { return _error.c_str(); }
+  QUILL_NODISCARD char const* what() const noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _error;

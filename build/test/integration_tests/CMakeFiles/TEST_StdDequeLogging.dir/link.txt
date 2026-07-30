@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_StdDequeLogging.dir/StdDequeLoggingTest.cpp.o -o ../../build/test/TEST_StdDequeLogging  ../misc/libquill_test_common.a 

@@ -1,0 +1,38 @@
+# CMake generated Testfile for 
+# Source directory: /home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/test/unit_tests
+# Build directory: /home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_BackendWorkerLock_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_BoundedQueueTest_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_BacktraceStorage_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_BackendMdcState_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_BackendUtilities_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ChronoCodec_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ChronoTimeUtils_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ConsoleSink_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_DynamicFormatArgStore_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_FileEventNotifier_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_FileSink_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_FileUtilities_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_InlinedVector_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_LoggerManager_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_Logger_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_LogLevel_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_MacroMetadata_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_MathUtilities_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_MetricManager_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_PatternFormatter_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_RotatingFileSink_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_SinkAddFilter_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_SinkManager_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_StringFromTime_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_SequentialThreadId_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ThreadContextManager_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_TimestampFormatter_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_TransitEventBuffer_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_UnboundedQueue_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_Utility_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_RdtscClock_include-b858cb2.cmake")
+include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_StopWatch_include-b858cb2.cmake")

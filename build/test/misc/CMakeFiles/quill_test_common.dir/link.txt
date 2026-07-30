@@ -1,0 +1,2 @@
+/usr/bin/ar qc libquill_test_common.a CMakeFiles/quill_test_common.dir/TestMain.cpp.o CMakeFiles/quill_test_common.dir/TestUtilities.cpp.o CMakeFiles/quill_test_common.dir/DocTestExtensions.cpp.o
+/usr/bin/ranlib libquill_test_common.a

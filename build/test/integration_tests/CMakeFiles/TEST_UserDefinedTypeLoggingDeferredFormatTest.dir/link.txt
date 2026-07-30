@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_UserDefinedTypeLoggingDeferredFormatTest.dir/UserDefinedTypeLoggingDeferredFormatTest.cpp.o -o ../../build/test/TEST_UserDefinedTypeLoggingDeferredFormatTest  ../misc/libquill_test_common.a 

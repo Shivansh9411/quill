@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -70,8 +72,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_identifier(std::string const& identifier)
   {
-    _identifier = identifier;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Enables or disables message formatting.
@@ -81,8 +83,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_format_message(bool format_message)
   {
-    _format_message = format_message;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the mapping from quill log levels to systemd levels.
@@ -91,16 +93,20 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_log_level_mapping(std::array<int, LogLevelCount> mapping)
   {
-    _log_level_mapping = mapping;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /** Getters **/
-  QUILL_NODISCARD std::string const& identifier() const noexcept { return _identifier; }
-  QUILL_NODISCARD bool should_format_message() const noexcept { return _format_message; }
+  QUILL_NODISCARD std::string const& identifier() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD bool should_format_message() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD int get_systemd_level(quill::LogLevel level) const
   {
-    return _log_level_mapping[static_cast<size_t>(level)];
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _identifier;
@@ -131,7 +137,8 @@ public:
    */
   explicit SystemdSink(SystemdSinkConfig config = SystemdSinkConfig{}) : _config(std::move(config))
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ~SystemdSink() override = default;
@@ -146,38 +153,13 @@ public:
                  std::vector<std::pair<std::string, std::string>> const* /* named_args */,
                  std::string_view log_message, std::string_view log_statement) override
   {
-    // Choose between formatted log statement or raw log message
-    std::string_view message = _config.should_format_message() ? log_statement : log_message;
-    size_t message_length = message.size();
-
-    // Ensure the length does not exceed the maximum int value
-    if (message_length > static_cast<size_t>((std::numeric_limits<int>::max)()))
-    {
-      message_length = static_cast<size_t>((std::numeric_limits<int>::max)());
-    }
-
-    std::string_view identifier = _config.identifier().empty() ? logger_name : _config.identifier();
-
-    // Note: function call inside '()' to avoid macro expansion
-    int err =
-      (sd_journal_send)("MESSAGE=%.*s", static_cast<int>(message_length), message.data(),
-                        "PRIORITY=%d", _config.get_systemd_level(log_level), "TID=%.*s",
-                        static_cast<int>(thread_id.size()), thread_id.data(),
-                        "SYSLOG_IDENTIFIER=%.*s", static_cast<int>(identifier.size()), identifier.data(),
-                        "CODE_FILE=%.*s", static_cast<int>(log_metadata->file_name().size()),
-                        log_metadata->file_name().data(), "CODE_LINE=%.*s",
-                        static_cast<int>(strlen(log_metadata->line())), log_metadata->line(),
-                        "CODE_FUNC=%.*s", static_cast<int>(strlen(log_metadata->caller_function())),
-                        log_metadata->caller_function(), nullptr);
-
-    if (QUILL_UNLIKELY(err != 0))
-    {
-      QUILL_THROW(QuillError{std::string{"Failed writing to systemd with error "} + std::to_string(err)});
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  void flush_sink() noexcept override {}
+  void flush_sink() noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   SystemdSinkConfig _config;

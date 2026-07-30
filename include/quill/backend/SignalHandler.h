@@ -1,3 +1,4 @@
+#include <stdexcept>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -103,93 +104,19 @@ struct SignalHandlerRestoreEntry
 
 inline void restore_signal_handler_entries(std::vector<SignalHandlerRestoreEntry> const& previous_signal_handlers) noexcept
 {
-  for (auto it = previous_signal_handlers.rbegin(); it != previous_signal_handlers.rend(); ++it)
-  {
-    std::signal(it->signal_number, it->previous_handler);
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /***/
 QUILL_NODISCARD inline bool is_synchronous_fault_signal(int signal_number) noexcept
 {
-  return signal_number == SIGSEGV || signal_number == SIGFPE || signal_number == SIGILL
-#if defined(SIGBUS)
-    || signal_number == SIGBUS
-#endif
-#if defined(SIGTRAP)
-    || signal_number == SIGTRAP
-#endif
-    ;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /***/
 QUILL_NODISCARD inline char const* get_signal_description(int32_t signal_number) noexcept
 {
-  switch (signal_number)
-  {
-  case SIGABRT:
-    return "SIGABRT";
-  case SIGFPE:
-    return "SIGFPE";
-  case SIGILL:
-    return "SIGILL";
-  case SIGINT:
-    return "SIGINT";
-  case SIGSEGV:
-    return "SIGSEGV";
-  case SIGTERM:
-    return "SIGTERM";
-#if defined(SIGBUS)
-  case SIGBUS:
-    return "SIGBUS";
-#endif
-#if defined(SIGHUP)
-  case SIGHUP:
-    return "SIGHUP";
-#endif
-#if defined(SIGQUIT)
-  case SIGQUIT:
-    return "SIGQUIT";
-#endif
-#if defined(SIGTRAP)
-  case SIGTRAP:
-    return "SIGTRAP";
-#endif
-#if defined(SIGPIPE)
-  case SIGPIPE:
-    return "SIGPIPE";
-#endif
-#if defined(SIGALRM)
-  case SIGALRM:
-    return "SIGALRM";
-#endif
-#if defined(SIGUSR1)
-  case SIGUSR1:
-    return "SIGUSR1";
-#endif
-#if defined(SIGUSR2)
-  case SIGUSR2:
-    return "SIGUSR2";
-#endif
-#if defined(SIGXCPU)
-  case SIGXCPU:
-    return "SIGXCPU";
-#endif
-#if defined(SIGXFSZ)
-  case SIGXFSZ:
-    return "SIGXFSZ";
-#endif
-#if defined(SIGVTALRM)
-  case SIGVTALRM:
-    return "SIGVTALRM";
-#endif
-#if defined(SIGPROF)
-  case SIGPROF:
-    return "SIGPROF";
-#endif
-  default:
-    return "UNKNOWN";
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /***/
@@ -202,28 +129,14 @@ public:
   /***/
   QUILL_EXPORT static SignalHandlerContext& instance() noexcept
   {
-    static SignalHandlerContext instance;
-    return instance;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD static LoggerBase* get_logger() noexcept
   {
-    LoggerBase* logger_base{nullptr};
-
-    if (!instance().logger_name.empty())
-    {
-      logger_base = LoggerManager::instance().get_logger(instance().logger_name);
-    }
-
-    // This also checks if the logger was found above
-    if (!logger_base || !logger_base->is_valid_logger())
-    {
-      logger_base = LoggerManager::instance().get_valid_logger(instance().excluded_logger_substrings);
-    }
-
-    return logger_base;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<std::string> excluded_logger_substrings{};
   std::string logger_name{};
@@ -262,114 +175,7 @@ private:
 template <typename TFrontendOptions>
 void on_signal(int32_t signal_number)
 {
-  // This handler can be entered by multiple threads.
-  uint32_t const lock = SignalHandlerContext::instance().lock.fetch_add(1);
-
-  if (lock != 0)
-  {
-    // We only allow the first thread to enter the signal handler
-
-    // sleep until a signal is delivered that either terminates the process or causes the
-    // invocation of a signal-catching function.
-
-#if defined(_WIN32)
-    detail::sleep_for_ns(24'000ull * 3'600ull * 1'000'000'000ull); // 24000 hours
-#else
-    pause();
-#endif
-  }
-
-#if defined(_WIN32)
-  // nothing to do, windows do not have alarm
-#else
-  // Store the original signal number for the alarm
-  SignalHandlerContext::instance().signal_number.store(signal_number);
-
-  // Set up an alarm to crash after 20 seconds by redelivering the original signal,
-  // in case anything else goes wrong
-  alarm(SignalHandlerContext::instance().signal_handler_timeout_seconds.load());
-#endif
-
-  // Get the id of this thread in the handler and make sure it is not the backend worker thread
-  uint32_t const backend_thread_id = SignalHandlerContext::instance().backend_thread_id.load();
-  uint32_t const current_thread_id = get_thread_id();
-  bool const should_reraise_signal = SignalHandlerContext::instance().should_reraise_signal.load();
-
-  if ((backend_thread_id == 0) || (current_thread_id == backend_thread_id))
-  {
-    // backend worker thread is not running or the signal handler is called in the backend worker thread
-    if (signal_number == SIGINT || signal_number == SIGTERM)
-    {
-      std::_Exit(EXIT_SUCCESS);
-    }
-
-    if (should_reraise_signal)
-    {
-      // for other signals expect SIGINT and SIGTERM we re-raise
-      std::signal(signal_number, SIG_DFL);
-      std::raise(signal_number);
-    }
-
-    // For synchronous fault signals (SIGSEGV, SIGFPE, etc.) we must not return —
-    // returning re-executes the faulting instruction, causing an infinite loop.
-    if (is_synchronous_fault_signal(signal_number))
-    {
-      std::_Exit(EXIT_FAILURE);
-    }
-  }
-  else
-  {
-    // This means signal handler is running on a frontend thread, we can log and flush
-    LoggerBase* logger_base = SignalHandlerContext::instance().get_logger();
-
-    if (logger_base)
-    {
-      char const* const signal_desc = get_signal_description(signal_number);
-
-      auto logger = static_cast<LoggerImpl<TFrontendOptions>*>(logger_base);
-      QUILL_SIGNAL_HANDLER_LOG(logger, LogLevel::Info, "Received signal: {} (signum: {})",
-                               signal_desc, signal_number);
-
-      if (signal_number == SIGINT || signal_number == SIGTERM)
-      {
-        // For SIGINT and SIGTERM, we are shutting down gracefully
-        // Pass `0` to avoid calling std::this_thread::sleep_for()
-        logger->flush_log(0);
-        std::_Exit(EXIT_SUCCESS);
-      }
-
-      if (should_reraise_signal)
-      {
-        QUILL_SIGNAL_HANDLER_LOG(logger, LogLevel::Critical,
-                                 "Program terminated unexpectedly due to signal: {} (signum: {})",
-                                 signal_desc, signal_number);
-
-        // This is here in order to flush the above log statement
-        logger->flush_log(0);
-
-        // Reset to the default signal handler and re-raise the signal
-        std::signal(signal_number, SIG_DFL);
-        std::raise(signal_number);
-      }
-      else
-      {
-        logger->flush_log(0);
-      }
-    }
-
-    // SIGINT and SIGTERM must still terminate when no valid logger was found.
-    if (signal_number == SIGINT || signal_number == SIGTERM)
-    {
-      std::_Exit(EXIT_SUCCESS);
-    }
-
-    // If we reach here it means we have no valid logger or should_reraise_signal is false.
-    // For synchronous fault signals we must not return to avoid re-executing the faulting instruction.
-    if (is_synchronous_fault_signal(signal_number))
-    {
-      std::_Exit(EXIT_FAILURE);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 
@@ -614,82 +420,23 @@ namespace detail
 /***/
 inline void on_alarm(int32_t signal_number)
 {
-  if (SignalHandlerContext::instance().signal_number.load() == 0)
-  {
-    // Will only happen if SIGALRM is the first signal we receive
-    SignalHandlerContext::instance().signal_number = signal_number;
-  }
-
-  // We will raise the original signal back
-  std::signal(SignalHandlerContext::instance().signal_number, SIG_DFL);
-  std::raise(SignalHandlerContext::instance().signal_number);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename TFrontendOptions>
 void init_signal_handler(std::vector<int> const& catchable_signals)
 {
-  auto& ctx = SignalHandlerContext::instance();
-  std::lock_guard<std::mutex> const lock{ctx.signal_handlers_mutex};
-
-  std::vector<SignalHandlerRestoreEntry> previous_signal_handlers;
-  previous_signal_handlers.reserve(catchable_signals.size() + 1);
-
-  for (auto const& catchable_signal : catchable_signals)
-  {
-    if (catchable_signal == SIGALRM)
-    {
-      restore_signal_handler_entries(previous_signal_handlers);
-      QUILL_THROW(QuillError{"SIGALRM can not be part of catchable_signals."});
-    }
-
-    // set up a signal handler per signal in the array
-    auto const previous_handler = std::signal(catchable_signal, on_signal<TFrontendOptions>);
-    if (previous_handler == SIG_ERR)
-    {
-      restore_signal_handler_entries(previous_signal_handlers);
-      QUILL_THROW(QuillError{"Failed to setup signal handler for signal: " + std::to_string(catchable_signal)});
-    }
-
-    previous_signal_handlers.push_back({catchable_signal, previous_handler});
-  }
-
-  /* Register the alarm handler */
-  auto const previous_alarm_handler = std::signal(SIGALRM, on_alarm);
-  if (previous_alarm_handler == SIG_ERR)
-  {
-    restore_signal_handler_entries(previous_signal_handlers);
-    QUILL_THROW(QuillError{"Failed to setup signal handler for signal: SIGALRM"});
-  }
-
-  previous_signal_handlers.push_back({SIGALRM, previous_alarm_handler});
-
-  ctx.registered_signal_handlers = catchable_signals;
-  ctx.registered_signal_handlers.push_back(SIGALRM);
-  ctx.previous_signal_handlers = std::move(previous_signal_handlers);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline void deinit_signal_handler()
 {
-  auto& ctx = SignalHandlerContext::instance();
-  std::lock_guard<std::mutex> const lock{ctx.signal_handlers_mutex};
-
-  for (auto const& signal_number : ctx.registered_signal_handlers)
-  {
-    std::signal(signal_number, SIG_DFL);
-  }
-
-  ctx.registered_signal_handlers.clear();
-  ctx.previous_signal_handlers.clear();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline void restore_signal_handlers()
 {
-  auto& ctx = SignalHandlerContext::instance();
-  std::lock_guard<std::mutex> const lock{ctx.signal_handlers_mutex};
-
-  restore_signal_handler_entries(ctx.previous_signal_handlers);
-  ctx.registered_signal_handlers.clear();
-  ctx.previous_signal_handlers.clear();
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 #endif

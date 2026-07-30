@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -40,7 +42,8 @@ public:
       add_metadata_to_multi_line_logs(add_metadata_to_multi_line_logs),
       pattern_suffix(pattern_suffix)
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief The format pattern for log messages.
@@ -161,16 +164,13 @@ public:
   /***/
   bool operator==(PatternFormatterOptions const& other) const
   {
-    return format_pattern == other.format_pattern && timestamp_pattern == other.timestamp_pattern &&
-      source_location_path_strip_prefix == other.source_location_path_strip_prefix &&
-      timestamp_timezone == other.timestamp_timezone && process_function_name == other.process_function_name &&
-      add_metadata_to_multi_line_logs == other.add_metadata_to_multi_line_logs &&
-      source_location_remove_relative_paths == other.source_location_remove_relative_paths &&
-      pattern_suffix == other.pattern_suffix;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  bool operator!=(PatternFormatterOptions const& other) const { return !(*this == other); }
+  bool operator!=(PatternFormatterOptions const& other) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 QUILL_END_EXPORT

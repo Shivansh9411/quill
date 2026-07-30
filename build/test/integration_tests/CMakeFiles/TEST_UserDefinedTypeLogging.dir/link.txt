@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_UserDefinedTypeLogging.dir/UserDefinedTypeLoggingTest.cpp.o -o ../../build/test/TEST_UserDefinedTypeLogging  ../misc/libquill_test_common.a 

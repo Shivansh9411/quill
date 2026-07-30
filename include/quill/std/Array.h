@@ -44,17 +44,12 @@ private:
 
   template <size_t... Indices>
   static auto decode_array_impl(std::byte*& buffer, std::index_sequence<Indices...>)
-  {
-    // Brace initialization preserves left-to-right evaluation of the decode calls.
-    return std::array<ArrayElement, N>{{((void)Indices, ArrayElement{Codec<T>::decode_arg(buffer)})...}};
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
 #if defined(_WIN32)
   template <size_t... Indices>
   static auto decode_wide_array_impl(std::byte*& buffer, std::index_sequence<Indices...>)
-  {
-    return std::vector<std::string>{{((void)Indices, detail::utf8_encode(Codec<T>::decode_arg(buffer)))...}};
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 public:
@@ -85,53 +80,13 @@ public:
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    if constexpr (std::is_arithmetic_v<T>)
-    {
-      // Built-in arithmetic types don't require iteration.
-      // Note: Enums are excluded as they may have custom Codecs (e.g., DirectFormatCodec)
-      std::memcpy(buffer, &arg, sizeof(T) * N);
-      buffer += sizeof(T) * N;
-    }
-    else
-    {
-      if constexpr (std::is_rvalue_reference_v<Arg&&>)
-      {
-        for (size_t i = 0; i < N; ++i)
-        {
-          Codec<T>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index,
-                           std::move(arg[i]));
-        }
-      }
-      else
-      {
-        for (size_t i = 0; i < N; ++i)
-        {
-          Codec<T>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, arg[i]);
-        }
-      }
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
-  {
-#if defined(_WIN32)
-    if constexpr (std::disjunction_v<std::is_same<T, wchar_t*>, std::is_same<T, wchar_t const*>,
-                                     std::is_same<T, std::wstring>, std::is_same<T, std::wstring_view>>)
-    {
-      return decode_wide_array_impl(buffer, std::make_index_sequence<N>{});
-    }
-    else
-#endif
-    {
-      return decode_array_impl(buffer, std::make_index_sequence<N>{});
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 /** Specialization for std::array **/
@@ -152,103 +107,29 @@ private:
 
   template <size_t... Indices>
   static auto decode_array_impl(std::byte*& buffer, std::index_sequence<Indices...>)
-  {
-    // Brace initialization preserves left-to-right evaluation of the decode calls.
-    return std::array<ArrayElement, N>{{((void)Indices, ArrayElement{Codec<UT>::decode_arg(buffer)})...}};
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
 #if defined(_WIN32)
   template <size_t... Indices>
   static auto decode_wide_array_impl(std::byte*& buffer, std::index_sequence<Indices...>)
-  {
-    return std::vector<std::string>{{((void)Indices, detail::utf8_encode(Codec<UT>::decode_arg(buffer)))...}};
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 public:
   static size_t compute_encoded_size(detail::SizeCacheVector& conditional_arg_size_cache,
                                      std::array<T, N> const& arg)
-  {
-    if constexpr (std::is_arithmetic_v<UT>)
-    {
-      // Built-in arithmetic types don't require iteration.
-      // Note: Enums are excluded as they may have custom Codecs (e.g., DirectFormatCodec)
-      return sizeof(T) * N;
-    }
-    else
-    {
-      // For other complex types it's essential to determine the exact size of each element.
-      // For instance, in the case of a collection of std::string, we need to know the exact size
-      // of each string as we will be copying them directly to our queue buffer.
-      size_t total_size{0};
-
-      for (auto const& elem : arg)
-      {
-        total_size += Codec<UT>::compute_encoded_size(conditional_arg_size_cache, elem);
-      }
-
-      return total_size;
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    if constexpr (std::is_arithmetic_v<UT>)
-    {
-      // Built-in arithmetic types don't require iteration.
-      // Note: Enums are excluded as they may have custom Codecs (e.g., DirectFormatCodec)
-      if constexpr (N > 0)
-      {
-        // std::array<T, 0>::data() can return nullptr and memcpy with a null pointer is
-        // undefined behaviour even for a zero length
-        std::memcpy(buffer, arg.data(), sizeof(T) * N);
-        buffer += sizeof(T) * N;
-      }
-    }
-    else
-    {
-      if constexpr (std::is_rvalue_reference_v<Arg&&>)
-      {
-        for (auto&& elem : arg)
-        {
-          Codec<UT>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index,
-                            std::move(elem));
-        }
-      }
-      else
-      {
-        for (auto const& elem : arg)
-        {
-          Codec<UT>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, elem);
-        }
-      }
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
-  {
-#if defined(_WIN32)
-    if constexpr (std::disjunction_v<std::is_same<UT, wchar_t*>, std::is_same<UT, wchar_t const*>,
-                                     std::is_same<UT, std::wstring>, std::is_same<UT, std::wstring_view>>)
-    {
-      return decode_wide_array_impl(buffer, std::make_index_sequence<N>{});
-    }
-    else
-    {
-#endif
-      return decode_array_impl(buffer, std::make_index_sequence<N>{});
-
-#if defined(_WIN32)
-    }
-#endif
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

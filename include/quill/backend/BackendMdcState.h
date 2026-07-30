@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -21,51 +23,36 @@ namespace detail
 class BackendMdcState
 {
 public:
-  explicit BackendMdcState(std::string const& pattern) : _format_parts(pattern) {}
+  explicit BackendMdcState(std::string const& pattern) : _format_parts(pattern) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void set(std::string_view key, std::string_view value)
   {
-    _fields[std::string{key}] = std::string{value};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  void erase(std::string_view key) { _fields.erase(std::string{key}); }
+  void erase(std::string_view key) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void clear()
   {
-    _fields.clear();
-    _formatted_mdc.clear();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD std::string_view formatted_mdc() const noexcept { return _formatted_mdc; }
+  QUILL_NODISCARD std::string_view formatted_mdc() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD bool empty() const noexcept { return _fields.empty(); }
+  QUILL_NODISCARD bool empty() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void rebuild_formatted_mdc()
   {
-    _formatted_mdc.clear();
-
-    if (_fields.empty())
-    {
-      return;
-    }
-
-    _formatted_mdc.append(_format_parts.prefix);
-
-    size_t i = 0;
-    for (auto const& [key, value] : _fields)
-    {
-      _formatted_mdc.append(key);
-      _formatted_mdc.append(_format_parts.kv_sep);
-      _formatted_mdc.append(value);
-
-      if (++i != _fields.size())
-      {
-        _formatted_mdc.append(_format_parts.field_sep);
-      }
-    }
-
-    _formatted_mdc.append(_format_parts.suffix);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   struct FormatParts
@@ -77,49 +64,14 @@ private:
 
     explicit FormatParts(std::string const& pattern)
     {
-      if (!_set_from_pattern(pattern))
-      {
-        QUILL_THROW(QuillError{
-          "Invalid BackendOptions::mdc_format_pattern. Expected exactly two \"{}\" placeholders "
-          "and at least one trailing character after the second placeholder."});
-      }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     bool _set_from_pattern(std::string_view pattern)
     {
-      static constexpr std::string_view placeholder{"{}"};
-
-      size_t const first = pattern.find(placeholder);
-      if (first == std::string_view::npos)
-      {
-        return false;
-      }
-
-      size_t const second = pattern.find(placeholder, first + placeholder.size());
-      if (second == std::string_view::npos)
-      {
-        return false;
-      }
-
-      size_t const third = pattern.find(placeholder, second + placeholder.size());
-      if (third != std::string_view::npos)
-      {
-        return false;
-      }
-
-      size_t const after_second = second + placeholder.size();
-      if (after_second >= pattern.size())
-      {
-        return false;
-      }
-
-      prefix.assign(pattern.data(), first);
-      kv_sep.assign(pattern.data() + first + placeholder.size(), second - first - placeholder.size());
-      field_sep.assign(pattern.data() + after_second, pattern.size() - after_second - 1u);
-      suffix.assign(pattern.data() + pattern.size() - 1u, 1u);
-      return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   FormatParts _format_parts;

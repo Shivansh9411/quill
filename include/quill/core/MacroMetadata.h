@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -54,50 +56,57 @@ public:
       _log_level(log_level),
       _event(event)
   {
-  }
+    
+}
 
-  QUILL_NODISCARD char const* source_location() const noexcept { return _source_location; }
+  QUILL_NODISCARD char const* source_location() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD char const* caller_function() const noexcept { return _caller_function; }
+  QUILL_NODISCARD char const* caller_function() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD char const* message_format() const noexcept { return _message_format; }
+  QUILL_NODISCARD char const* message_format() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD char const* line() const noexcept
   {
-    if (QUILL_UNLIKELY(_source_location[_colon_separator_pos] == '\0'))
-    {
-      return _source_location + _colon_separator_pos;
-    }
-
-    return _source_location + _colon_separator_pos + 1;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD std::string_view full_path() const noexcept
   {
-    return std::string_view{_source_location, _colon_separator_pos};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD std::string_view file_name() const noexcept
   {
-    return std::string_view{_source_location + _file_name_pos,
-                            static_cast<size_t>(_colon_separator_pos - _file_name_pos)};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD char const* short_source_location() const noexcept
   {
-    return _source_location + _file_name_pos;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD LogLevel log_level() const noexcept { return _log_level; }
+  QUILL_NODISCARD LogLevel log_level() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD char const* tags() const noexcept { return _tags; }
+  QUILL_NODISCARD char const* tags() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD constexpr bool has_named_args() const noexcept
   {
     return contains_named_args(_message_format);
   }
 
-  QUILL_NODISCARD Event event() const noexcept { return _event; }
+  QUILL_NODISCARD Event event() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD static constexpr bool contains_named_args(std::string_view fmt) noexcept

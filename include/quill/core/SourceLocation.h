@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -49,7 +51,8 @@ struct SourceLocation
   constexpr SourceLocation(char const* file, char const* function, std::uint_least32_t line)
     : _file(file), _function(function), _line(line)
   {
-  }
+    
+}
 
   QUILL_NODISCARD constexpr char const* file_name() const noexcept { return _file; }
   QUILL_NODISCARD constexpr char const* function_name() const noexcept { return _function; }

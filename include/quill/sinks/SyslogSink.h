@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -63,22 +65,26 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_identifier(std::string const& identifier)
   {
-    _identifier = identifier;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the options to be passed to openlog().
    * These options control various aspects of syslog behavior.
    * @param options Integer representing syslog options.
    */
-  QUILL_ATTRIBUTE_COLD void set_options(int options) { _options = options; }
+  QUILL_ATTRIBUTE_COLD void set_options(int options) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the facility code for syslog.
    * The facility code indicates the type of program logging the message.
    * @param facility Integer representing the syslog facility.
    */
-  QUILL_ATTRIBUTE_COLD void set_facility(int facility) { _facility = facility; }
+  QUILL_ATTRIBUTE_COLD void set_facility(int facility) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Enables or disables message formatting.
@@ -88,8 +94,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_format_message(bool format_message)
   {
-    _format_message = format_message;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the mapping from quill log levels to syslog levels.
@@ -98,22 +104,30 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_log_level_mapping(std::array<int, LogLevelCount> mapping)
   {
-    _log_level_mapping = mapping;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /** Getters **/
-  QUILL_NODISCARD std::string const& identifier() const noexcept { return _identifier; }
+  QUILL_NODISCARD std::string const& identifier() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD int options() const noexcept { return _options; }
+  QUILL_NODISCARD int options() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD int facility() const noexcept { return _facility; }
+  QUILL_NODISCARD int facility() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD bool should_format_message() const noexcept { return _format_message; }
+  QUILL_NODISCARD bool should_format_message() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD int get_syslog_level(quill::LogLevel level) const
   {
-    return _log_level_mapping[static_cast<size_t>(level)];
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _identifier;
@@ -150,9 +164,8 @@ public:
    */
   explicit SyslogSink(SyslogSinkConfig config = SyslogSinkConfig{}) : _config(std::move(config))
   {
-    ::openlog(_config.identifier().empty() ? nullptr : _config.identifier().c_str(),
-              _config.options(), _config.facility());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ~SyslogSink() override { ::closelog(); }
@@ -167,21 +180,13 @@ public:
                  std::vector<std::pair<std::string, std::string>> const* /* named_args */,
                  std::string_view log_message, std::string_view log_statement) override
   {
-    // Choose between formatted log statement or raw log message
-    std::string_view message = _config.should_format_message() ? log_statement : log_message;
-    size_t message_length = message.size();
-
-    // Ensure the length does not exceed the maximum int value
-    if (message_length > static_cast<size_t>((std::numeric_limits<int>::max)()))
-    {
-      message_length = static_cast<size_t>((std::numeric_limits<int>::max)());
-    }
-
-    ::syslog(_config.get_syslog_level(log_level), "%.*s", static_cast<int>(message_length), message.data());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  void flush_sink() noexcept override {}
+  void flush_sink() noexcept override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   SyslogSinkConfig _config;

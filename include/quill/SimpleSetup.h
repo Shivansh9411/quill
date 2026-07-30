@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -25,30 +27,7 @@ namespace detail
 {
 inline Logger* simple_logger_impl(std::string const& output)
 {
-  Logger* logger = Frontend::get_logger(output);
-
-  if (!logger)
-  {
-    std::shared_ptr<Sink> sink;
-
-    if (output == "stdout" || output == "stderr")
-    {
-      ConsoleSinkConfig console_sink_config;
-      console_sink_config.set_stream(output);
-      sink = Frontend::create_or_get_sink<ConsoleSink>(output, console_sink_config);
-    }
-    else
-    {
-      sink = Frontend::create_or_get_sink<FileSink>(output);
-    }
-
-    logger = Frontend::create_or_get_logger(
-      output, std::move(sink),
-      PatternFormatterOptions{
-        "%(time) [%(thread_id)] %(short_source_location:<28) LOG_%(log_level:<9) %(message)"});
-  }
-
-  return logger;
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 
@@ -78,14 +57,7 @@ inline Logger* simple_logger_impl(std::string const& output)
  */
 inline Logger* simple_logger(std::string const& output = "stdout")
 {
-  Logger* logger = detail::simple_logger_impl(output);
-
-  if (!Backend::is_running())
-  {
-    Backend::start(BackendOptions{});
-  }
-
-  return logger;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /**
@@ -104,14 +76,7 @@ inline Logger* simple_logger(std::string const& output = "stdout")
 inline Logger* simple_logger_with_signal_handler(std::string const& output = "stdout",
                                                  SignalHandlerOptions const& signal_handler_options = SignalHandlerOptions{})
 {
-  Logger* logger = detail::simple_logger_impl(output);
-
-  if (!Backend::is_running())
-  {
-    Backend::start<FrontendOptions>(BackendOptions{}, signal_handler_options);
-  }
-
-  return logger;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 QUILL_END_EXPORT

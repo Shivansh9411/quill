@@ -60,20 +60,7 @@ public:
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    if constexpr (std::is_rvalue_reference_v<Arg&&>)
-    {
-      Codec<UT1>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index,
-                         std::move(arg.first));
-      Codec<UT2>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index,
-                         std::move(arg.second));
-    }
-    else
-    {
-      Codec<UT1>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, arg.first);
-      Codec<UT2>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, arg.second);
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
   {
@@ -118,9 +105,7 @@ public:
   }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

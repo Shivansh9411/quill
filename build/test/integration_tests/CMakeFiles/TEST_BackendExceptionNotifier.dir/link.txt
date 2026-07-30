@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_BackendExceptionNotifier.dir/BackendExceptionNotifierTest.cpp.o -o ../../build/test/TEST_BackendExceptionNotifier  ../misc/libquill_test_common.a 

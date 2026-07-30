@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_NamedArgsEdgeCases.dir/NamedArgsEdgeCasesTest.cpp.o -o ../../build/test/TEST_NamedArgsEdgeCases  ../misc/libquill_test_common.a 

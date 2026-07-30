@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -27,23 +29,7 @@ namespace detail
  */
 inline tm* gmtime_rs(time_t const* timer, tm* buf)
 {
-#if defined(_WIN32)
-  errno_t const res = gmtime_s(buf, timer);
-  if (res)
-  {
-    QUILL_THROW(QuillError{
-      std::string{"failed to call gmtime_rs, with error message errno: " + std::to_string(res)}});
-  }
-  return buf;
-#else
-  tm* res = gmtime_r(timer, buf);
-  if (QUILL_UNLIKELY(!res))
-  {
-    QUILL_THROW(QuillError{std::string{"failed to call gmtime_rs, with error message errno: " +
-                                       std::to_string(errno) + " error: " + std::strerror(errno)}});
-  }
-  return res;
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /**
@@ -55,23 +41,7 @@ inline tm* gmtime_rs(time_t const* timer, tm* buf)
  */
 inline tm* localtime_rs(time_t const* timer, tm* buf)
 {
-#if defined(_WIN32)
-  auto const res = localtime_s(buf, timer);
-  if (res)
-  {
-    QUILL_THROW(QuillError{
-      std::string{"failed to call localtime_rs, with error message errno: " + std::to_string(res)}});
-  }
-  return buf;
-#else
-  tm* res = localtime_r(timer, buf);
-  if (QUILL_UNLIKELY(!res))
-  {
-    QUILL_THROW(QuillError{std::string{"failed to call localtime_rs, with error message errno: " +
-                                       std::to_string(errno) + " error: " + std::strerror(errno)}});
-  }
-  return res;
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /**
@@ -81,25 +51,7 @@ inline tm* localtime_rs(time_t const* timer, tm* buf)
  */
 inline time_t timegm(tm* tm)
 {
-#if defined(_WIN32)
-  time_t const ret_val = _mkgmtime(tm);
-
-  if (QUILL_UNLIKELY(ret_val == -1))
-  {
-    QUILL_THROW(QuillError{"_mkgmtime failed."});
-  }
-
-  return ret_val;
-#else
-  time_t const ret_val = ::timegm(tm);
-
-  if (QUILL_UNLIKELY(ret_val == (time_t)-1))
-  {
-    QUILL_THROW(QuillError{"timegm failed."});
-  }
-
-  return ret_val;
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

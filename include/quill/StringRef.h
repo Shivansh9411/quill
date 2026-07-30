@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -34,15 +36,23 @@ namespace utility
 class StringRef
 {
 public:
-  explicit StringRef(std::string const& str) : _str_view(str) {}
-  explicit StringRef(std::string_view str) : _str_view(str) {}
-  explicit StringRef(char const* str) : _str_view(str ? str : "", detail::safe_strnlen(str)) {}
+  explicit StringRef(std::string const& str) : _str_view(str) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  explicit StringRef(std::string_view str) : _str_view(str) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  explicit StringRef(char const* str) : _str_view(str ? str : "", detail::safe_strnlen(str)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
   StringRef(char const* str, size_t size) : _str_view(str ? str : "", str ? size : 0)
   {
-    QUILL_ASSERT(str || size == 0, "StringRef(nullptr, size) is only valid when size is 0");
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD std::string_view const& get_string_view() const noexcept { return _str_view; }
+  QUILL_NODISCARD std::string_view const& get_string_view() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string_view _str_view;

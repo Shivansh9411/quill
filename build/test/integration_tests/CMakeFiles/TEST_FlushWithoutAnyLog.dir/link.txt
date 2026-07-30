@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_FlushWithoutAnyLog.dir/FlushWithoutAnyLog.cpp.o -o ../../build/test/TEST_FlushWithoutAnyLog  ../misc/libquill_test_common.a 

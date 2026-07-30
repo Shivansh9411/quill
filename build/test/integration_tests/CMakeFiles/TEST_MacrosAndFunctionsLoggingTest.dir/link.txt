@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_MacrosAndFunctionsLoggingTest.dir/MacrosAndFunctionsLoggingTest.cpp.o -o ../../build/test/TEST_MacrosAndFunctionsLoggingTest  ../misc/libquill_test_common.a 

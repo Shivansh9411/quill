@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_BackendTscClock.dir/BackendTscClockTest.cpp.o -o ../../build/test/TEST_BackendTscClock  ../misc/libquill_test_common.a 

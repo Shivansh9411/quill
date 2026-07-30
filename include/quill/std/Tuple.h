@@ -61,57 +61,13 @@ public:
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    if constexpr (std::is_rvalue_reference_v<Arg&&>)
-    {
-      std::apply(
-        [&conditional_arg_size_cache, &conditional_arg_size_cache_index, &buffer](auto&&... elems)
-        {
-          ((Codec<std::decay_t<decltype(elems)>>::encode(
-             buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, std::move(elems))),
-           ...);
-        },
-        std::move(arg));
-    }
-    else
-    {
-      std::apply(
-        [&conditional_arg_size_cache, &conditional_arg_size_cache_index, &buffer](auto const&... elems)
-        {
-          ((Codec<std::decay_t<decltype(elems)>>::encode(buffer, conditional_arg_size_cache,
-                                                         conditional_arg_size_cache_index, elems)),
-           ...);
-        },
-        arg);
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
-  {
-    return decode_arg_impl(buffer, std::index_sequence_for<Types...>{});
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    // Validate the object actually passed to fmt. Checking each element separately is too strict:
-    // a user-provided formatter for the complete tuple can intentionally support elements that
-    // have no standalone formatter. The check lives here rather than at class scope so that
-    // decode-only nested use of this codec does not require a formatter for the tuple itself.
-    static_assert(fmtquill::is_formattable<DecodedTuple, char>::value,
-                  "Codec<std::tuple<Types...>> requires the decoded tuple type to be formattable "
-                  "by bundled fmt");
-
-    if constexpr (std::conjunction_v<std::is_move_constructible<decltype(Codec<detail::remove_cvref_t<Types>>::decode_arg(buffer))>...>)
-    {
-      auto arg = decode_arg(buffer);
-      args_store->push_back(std::move(arg));
-    }
-    else
-    {
-      auto const arg = decode_arg(buffer);
-      args_store->push_back(arg);
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

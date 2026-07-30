@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -32,7 +34,9 @@ public:
    * Constructor
    * @param filter_name unique filter name
    */
-  explicit Filter(std::string filter_name) : _filter_name(std::move(filter_name)) {}
+  explicit Filter(std::string filter_name) : _filter_name(std::move(filter_name)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Destructor
@@ -64,8 +68,8 @@ public:
    */
   QUILL_NODISCARD virtual std::string const& get_filter_name() const noexcept
   {
-    return _filter_name;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _filter_name;

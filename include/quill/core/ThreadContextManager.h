@@ -1,3 +1,4 @@
+#include <stdexcept>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -59,7 +60,9 @@ private:
     UnboundedSPSCQueue unbounded_spsc_queue;
     BoundedSPSCQueue bounded_spsc_queue;
 
-    SpscQueueUnion() {}
+    SpscQueueUnion() {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ~SpscQueueUnion() {}
   };
 
@@ -69,16 +72,8 @@ public:
                 QUILL_MAYBE_UNUSED size_t unbounded_queue_max_capacity, HugePagesPolicy huge_pages_policy)
     : _queue_type(queue_type)
   {
-    if (has_unbounded_queue_type())
-    {
-      new (&_spsc_queue_union.unbounded_spsc_queue)
-        UnboundedSPSCQueue{initial_queue_capacity, unbounded_queue_max_capacity, huge_pages_policy};
-    }
-    else if (has_bounded_queue_type())
-    {
-      new (&_spsc_queue_union.bounded_spsc_queue) BoundedSPSCQueue{initial_queue_capacity, huge_pages_policy};
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ThreadContext(ThreadContext const&) = delete;
@@ -101,110 +96,91 @@ public:
   template <QueueType queue_type>
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT std::conditional_t<(queue_type == QueueType::UnboundedBlocking) || (queue_type == QueueType::UnboundedDropping), UnboundedSPSCQueue, BoundedSPSCQueue>& get_spsc_queue() noexcept
   {
-    QUILL_ASSERT(_queue_type == queue_type, "ThreadContext queue_type mismatch in get_spsc_queue()");
-
-    if constexpr ((queue_type == QueueType::UnboundedBlocking) || (queue_type == QueueType::UnboundedDropping))
-    {
-      return _spsc_queue_union.unbounded_spsc_queue;
-    }
-    else
-    {
-      return _spsc_queue_union.bounded_spsc_queue;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   template <QueueType queue_type>
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT std::conditional_t<(queue_type == QueueType::UnboundedBlocking) || (queue_type == QueueType::UnboundedDropping), UnboundedSPSCQueue, BoundedSPSCQueue> const& get_spsc_queue()
     const noexcept
   {
-    QUILL_ASSERT(_queue_type == queue_type,
-                 "ThreadContext queue_type mismatch in get_spsc_queue() const");
-
-    if constexpr ((queue_type == QueueType::UnboundedBlocking) || (queue_type == QueueType::UnboundedDropping))
-    {
-      return _spsc_queue_union.unbounded_spsc_queue;
-    }
-    else
-    {
-      return _spsc_queue_union.bounded_spsc_queue;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT SizeCacheVector& get_conditional_arg_size_cache() noexcept
   {
-    return _conditional_arg_size_cache;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool has_bounded_queue_type() const noexcept
   {
-    return (_queue_type == QueueType::BoundedBlocking) || (_queue_type == QueueType::BoundedDropping);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool has_unbounded_queue_type() const noexcept
   {
-    return (_queue_type == QueueType::UnboundedBlocking) || (_queue_type == QueueType::UnboundedDropping);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool has_dropping_queue() const noexcept
   {
-    return (_queue_type == QueueType::UnboundedDropping) || (_queue_type == QueueType::BoundedDropping);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool has_blocking_queue() const noexcept
   {
-    return (_queue_type == QueueType::UnboundedBlocking) || (_queue_type == QueueType::BoundedBlocking);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT SpscQueueUnion const& get_spsc_queue_union() const noexcept
   {
-    return _spsc_queue_union;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT SpscQueueUnion& get_spsc_queue_union() noexcept
   {
-    return _spsc_queue_union;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  QUILL_NODISCARD std::string_view thread_id() const noexcept { return _thread_id; }
+  QUILL_NODISCARD std::string_view thread_id() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  QUILL_NODISCARD std::string_view thread_name() const noexcept { return _thread_name; }
+  QUILL_NODISCARD std::string_view thread_name() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   void mark_invalid() noexcept
   {
-    // Publish thread teardown after any final queue updates so the backend can safely
-    // treat `!is_valid()` as the start of the final drain-and-remove sequence.
-    _valid.store(false, std::memory_order_release);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  QUILL_NODISCARD bool is_valid() const noexcept { return _valid.load(std::memory_order_acquire); }
+  QUILL_NODISCARD bool is_valid() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   void increment_failure_counter() noexcept
   {
-    _failure_counter.fetch_add(1, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT size_t get_and_reset_failure_counter() noexcept
   {
-    if (QUILL_LIKELY(_failure_counter.load(std::memory_order_relaxed) == 0))
-    {
-      return 0;
-    }
-    return _failure_counter.exchange(0, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   friend class detail::BackendWorker;
@@ -226,9 +202,8 @@ public:
   /***/
   QUILL_EXPORT static ThreadContextManager& instance() noexcept
   {
-    static ThreadContextManager instance;
-    return instance;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ThreadContextManager(ThreadContextManager const&) = delete;
@@ -238,102 +213,38 @@ public:
   template <typename TCallback>
   void for_each_thread_context(TCallback cb)
   {
-    LockGuard const lock{_spinlock};
-
-    for (auto const& elem : _thread_contexts)
-    {
-      cb(elem.get());
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   void register_thread_context(std::shared_ptr<ThreadContext> const& thread_context)
   {
-    LockGuard const lock{_spinlock};
-    _thread_contexts.push_back(thread_context);
-    _new_thread_context_flag.store(true, std::memory_order_release);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   void add_invalid_thread_context() noexcept
   {
-    _invalid_thread_context_count.fetch_add(1, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool has_invalid_thread_context() const noexcept
   {
-    // Relaxed is sufficient here: a non-zero count just tells the backend to check
-    // individual ThreadContext validity flags (which use acquire ordering) and drain
-    // their queues. If we miss an update we will recheck on the next iteration
-    return _invalid_thread_context_count.load(std::memory_order_relaxed) != 0;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool new_thread_context_flag() noexcept
   {
-    // Again relaxed memory model as in case it is false we will acquire the lock
-    if (_new_thread_context_flag.load(std::memory_order_relaxed))
-    {
-      // if the variable was updated to true, set it to false,
-      // There should not be any race condition here as this is the only place _changed is set to
-      // false, and we will return true anyway
-      _new_thread_context_flag.store(false, std::memory_order_relaxed);
-      return true;
-    }
-    return false;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   void remove_shared_invalidated_thread_context(ThreadContext const* thread_context)
   {
-    LockGuard const lock{_spinlock};
-
-    // We could use std::find_if, but since this header is included in Logger.h, which is essential
-    // for logging purposes, we aim to minimize the number of includes in that path.
-    // Therefore, we implement our own find_if loop here.
-    auto thread_context_it = _thread_contexts.end();
-    for (auto it = _thread_contexts.begin(); it != _thread_contexts.end(); ++it)
-    {
-      if (it->get() == thread_context)
-      {
-        thread_context_it = it;
-        break;
-      }
-    }
-
-    QUILL_ASSERT(thread_context_it != _thread_contexts.end(),
-                 "Attempting to remove a non-existent thread context in "
-                 "ThreadContextManager::unregister_thread_context()");
-
-    QUILL_ASSERT(!thread_context_it->get()->is_valid(),
-                 "Attempting to remove a valid thread context in "
-                 "ThreadContextManager::unregister_thread_context()");
-
-    QUILL_ASSERT(thread_context->has_unbounded_queue_type() || thread_context->has_bounded_queue_type(),
-                 "Invalid queue type in ThreadContextManager::unregister_thread_context()");
-
-    if (thread_context->has_unbounded_queue_type())
-    {
-      QUILL_ASSERT(thread_context->get_spsc_queue_union().unbounded_spsc_queue.empty(),
-                   "Attempting to remove a thread context with a non-empty unbounded queue in "
-                   "ThreadContextManager::unregister_thread_context()");
-    }
-    else if (thread_context->has_bounded_queue_type())
-    {
-      QUILL_ASSERT(thread_context->get_spsc_queue_union().bounded_spsc_queue.empty(),
-                   "Attempting to remove a thread context with a non-empty bounded queue in "
-                   "ThreadContextManager::unregister_thread_context()");
-    }
-
-    _thread_contexts.erase(thread_context_it);
-
-    // Decrement the counter since we found something to
-    QUILL_ASSERT(_invalid_thread_context_count.load(std::memory_order_relaxed) != 0,
-                 "_invalid_thread_context_count underflow in "
-                 "ThreadContextManager::unregister_thread_context()");
-    _invalid_thread_context_count.fetch_sub(1, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   ThreadContextManager() = default;
@@ -355,22 +266,8 @@ public:
     : _thread_context(std::make_shared<ThreadContext>(
         queue_type, initial_queue_capacity, unbounded_queue_max_capacity, huge_pages_policy))
   {
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    // Thread-local flag to track if an instance has been created for this thread.
-    // This ensures that get_local_thread_context() is not called with different template arguments
-    // when using custom FrontendOptions. Having multiple thread contexts in a single thread is fine
-    // and functional but goes against the design principle of maintaining a single thread context
-    // per thread.
-    thread_local bool thread_local_instance_created = false;
-
-    QUILL_ASSERT(!thread_local_instance_created,
-                 R"(ScopedThreadContext can only be instantiated once per thread. It appears you may be combining default FrontendOptions with custom FrontendOptions. Ensure only one set of FrontendOptions is used to maintain a single thread context per thread.)");
-
-    thread_local_instance_created = true;
-#endif
-
-    ThreadContextManager::instance().register_thread_context(_thread_context);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ScopedThreadContext(ScopedThreadContext const&) = delete;
@@ -394,10 +291,8 @@ public:
   /***/
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT ThreadContext* get_thread_context() const noexcept
   {
-    QUILL_ASSERT(_thread_context,
-                 "_thread_context cannot be null in ScopedThreadContext::get_thread_context()");
-    return _thread_context.get();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   /**<
@@ -418,23 +313,14 @@ QUILL_NODISCARD QUILL_ATTRIBUTE_HOT QUILL_EXPORT
   ThreadContext* get_scoped_thread_context_impl(QueueType queue_type, size_t initial_queue_capacity,
                                                 size_t unbounded_queue_max_capacity, HugePagesPolicy huge_pages_policy)
 {
-  thread_local ScopedThreadContext scoped_thread_context{
-    queue_type, initial_queue_capacity, unbounded_queue_max_capacity, huge_pages_policy};
-
-  return scoped_thread_context.get_thread_context();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /***/
 template <typename TFrontendOptions>
 QUILL_NODISCARD QUILL_ATTRIBUTE_HOT ThreadContext* get_local_thread_context()
 {
-  static_assert(TFrontendOptions::unbounded_queue_max_capacity >= TFrontendOptions::initial_queue_capacity,
-                "FrontendOptions::unbounded_queue_max_capacity must be greater than or equal to "
-                "FrontendOptions::initial_queue_capacity");
-
-  return get_scoped_thread_context_impl(
-    TFrontendOptions::queue_type, TFrontendOptions::initial_queue_capacity,
-    TFrontendOptions::unbounded_queue_max_capacity, TFrontendOptions::huge_pages_policy);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if defined(_WIN32) && defined(_MSC_VER) && !defined(__GNUC__)

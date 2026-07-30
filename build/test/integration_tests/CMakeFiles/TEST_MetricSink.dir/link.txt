@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_MetricSink.dir/MetricSinkTest.cpp.o -o ../../build/test/TEST_MetricSink  ../misc/libquill_test_common.a 

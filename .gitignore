@@ -13,3 +13,5 @@
 /docs/Doxyfile.rtd
 /docs/build/
 /docs/_build*/
+
+compile_commands.json

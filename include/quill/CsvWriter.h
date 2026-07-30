@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -68,25 +70,8 @@ public:
   explicit CsvWriter(std::string const& filename, char open_mode = 'w',
                      FilenameAppendOption filename_append = FilenameAppendOption::None)
   {
-    auto sink = frontend_t::template create_or_get_sink<FileSink>(filename,
-                                                                  [open_mode, filename_append]()
-                                                                  {
-                                                                    FileSinkConfig cfg;
-                                                                    cfg.set_open_mode(open_mode);
-                                                                    cfg.set_filename_append_option(filename_append);
-                                                                    return cfg;
-                                                                  }());
-
-    bool const should_write_header = _should_write_header_on_initial_file(sink, open_mode == 'a', true);
-
-    _logger = frontend_t::create_or_get_logger(_make_logger_name(filename), std::move(sink),
-                                               PatternFormatterOptions{"%(message)", "", Timezone::GmtTime});
-
-    if (should_write_header)
-    {
-      write_header();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Constructs a CsvWriter object that writes to a file.
@@ -97,18 +82,8 @@ public:
    */
   CsvWriter(std::string const& filename, FileSinkConfig sink_config, bool should_write_header = true)
   {
-    auto sink = frontend_t::template create_or_get_sink<FileSink>(filename, sink_config);
-    bool const should_write_initial_header = _should_write_header_on_initial_file(
-      sink, _is_append_mode(sink_config.open_mode()), should_write_header);
-
-    _logger = frontend_t::create_or_get_logger(_make_logger_name(filename), std::move(sink),
-                                               PatternFormatterOptions{"%(message)", "", Timezone::GmtTime});
-
-    if (should_write_initial_header)
-    {
-      write_header();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Constructs a CsvWriter object that writes to a rotating file.
@@ -119,41 +94,8 @@ public:
    */
   CsvWriter(std::string const& filename, RotatingFileSinkConfig sink_config, bool should_write_header = true)
   {
-    FileEventNotifier file_notifier;
-    bool const should_write_initial_header = should_write_header;
-
-    // The sink owns this notifier and may invoke it after the CsvWriter is destroyed.
-    // Keep it independent from this instance and only use schema-level state.
-    file_notifier.after_open = [should_write_header, is_first_rotation = true](
-                                 fs::path const&, FileEventNotifierHandle file) mutable
-    {
-      if (is_first_rotation)
-      {
-        // On the first rotation, skip writing the header because the logger isn't fully initialized.
-        is_first_rotation = false;
-        return;
-      }
-
-      if (should_write_header)
-      {
-        // For subsequent rotations, if header writing is enabled, append the header directly
-        _write_header(file, true);
-      }
-    };
-
-    auto sink = frontend_t::template create_or_get_sink<RotatingFileSink>(filename, sink_config, file_notifier);
-    bool const should_write_header_for_initial_file = _should_write_header_on_initial_file(
-      sink, _is_append_mode(sink_config.open_mode()), should_write_initial_header);
-
-    _logger = frontend_t::create_or_get_logger(_make_logger_name(filename), std::move(sink),
-                                               PatternFormatterOptions{"%(message)", "", Timezone::GmtTime});
-
-    // For the initial file (before any rotations), write the header if required.
-    if (should_write_header_for_initial_file)
-    {
-      write_header();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Constructs a CsvWriter object that writes to a specified sink.
@@ -164,14 +106,8 @@ public:
    */
   CsvWriter(std::string const& unique_name, std::shared_ptr<Sink> sink, bool should_write_header = true)
   {
-    _logger = frontend_t::create_or_get_logger(_make_logger_name(unique_name), std::move(sink),
-                                               PatternFormatterOptions{"%(message)", "", Timezone::GmtTime});
-
-    if (should_write_header)
-    {
-      write_header();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Constructs a CsvWriter object that writes to multiple sinks.
@@ -183,14 +119,8 @@ public:
   CsvWriter(std::string const& unique_name, std::vector<std::shared_ptr<Sink>> sinks,
             bool should_write_header = true)
   {
-    _logger = frontend_t::create_or_get_logger(
-      _make_logger_name(unique_name), sinks, PatternFormatterOptions{"%(message)", "", Timezone::GmtTime});
-
-    if (should_write_header)
-    {
-      write_header();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Destructor for CsvWriter.
@@ -212,24 +142,24 @@ public:
   template <typename... Args>
   void append_row(Args&&... fields)
   {
-    _throw_if_closed("append_row()");
-    _logger->template log_statement<false>(&_line_metadata, static_cast<Args&&>(fields)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Writes the csv header
    */
   void write_header()
   {
-    _throw_if_closed("write_header()");
-    _logger->template log_statement<false>(&_header_metadata, TCsvSchema::header);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Writes the csv header to the specified file
    * @param file file to write
    */
-  void write_header(FileEventNotifierHandle file) { _write_header(file, false); }
+  void write_header(FileEventNotifierHandle file) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Removes the logger synchronously and closes the underlying file sink before returning.
@@ -239,9 +169,8 @@ public:
    */
   void close()
   {
-    frontend_t::remove_logger_blocking(_logger);
-    _logger = nullptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Flushes the log to ensure all data is written to the file.
@@ -249,79 +178,30 @@ public:
    */
   void flush()
   {
-    _throw_if_closed("flush()");
-    _logger->flush_log();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   static bool _is_append_mode(std::string const& open_mode) noexcept
   {
-    return !open_mode.empty() && ((open_mode[0] == 'a') || (open_mode[0] == 'A'));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static bool _should_write_header_on_initial_file(std::shared_ptr<Sink> const& sink,
                                                    bool is_append_mode, bool should_write_header)
   {
-    if (!should_write_header || !is_append_mode)
-    {
-      return should_write_header;
-    }
-
-#if QUILL_USE_RTTI
-    auto const stream_sink = std::dynamic_pointer_cast<StreamSink>(sink);
-
-    if (!stream_sink)
-    {
-      // not a file backed sink, there is no existing file to inspect
-      return should_write_header;
-    }
-#else
-    auto const stream_sink = std::static_pointer_cast<StreamSink>(sink);
-#endif
-
-    std::error_code ec;
-    auto const size = fs::file_size(stream_sink->get_filename(), ec);
-    return ec || (size == 0);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void _throw_if_closed(char const* api_name) const
   {
-    if (QUILL_UNLIKELY(!_logger))
-    {
-      QUILL_THROW(QuillError{"CsvWriter::" + std::string{api_name} + " called after close()"});
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static void _write_header(FileEventNotifierHandle file, QUILL_MAYBE_UNUSED bool append)
   {
-#if defined(_WIN32)
-    OVERLAPPED overlapped{};
-    OVERLAPPED* overlapped_ptr{nullptr};
-    if (append)
-    {
-      overlapped.Offset = 0xFFFFFFFF;
-      overlapped.OffsetHigh = 0xFFFFFFFF;
-      overlapped_ptr = &overlapped;
-    }
-
-    DWORD bytes_written = 0;
-    if (!::WriteFile(file, TCsvSchema::header, static_cast<DWORD>(std::strlen(TCsvSchema::header)),
-                     &bytes_written, overlapped_ptr) ||
-        (bytes_written != std::strlen(TCsvSchema::header)))
-    {
-      QUILL_THROW(QuillError{"CsvWriter failed to write header"});
-    }
-
-    if (!::WriteFile(file, "\n", 1, &bytes_written, overlapped_ptr) || (bytes_written != 1))
-    {
-      QUILL_THROW(QuillError{"CsvWriter failed to write newline"});
-    }
-#else
-    (void)append;
-    StreamSink::safe_fwrite(TCsvSchema::header, sizeof(char), std::strlen(TCsvSchema::header), file);
-    StreamSink::safe_fwrite("\n", sizeof(char), 1, file);
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static constexpr MacroMetadata _header_metadata{
     "", "", "{}", nullptr, LogLevel::Info, MacroMetadata::Event::Log};
@@ -331,9 +211,8 @@ private:
 
   static std::string _make_logger_name(std::string const& base_name)
   {
-    uint64_t const logger_id = _next_logger_id.fetch_add(1, std::memory_order_relaxed);
-    return _logger_name_prefix + base_name + "_" + std::to_string(logger_id);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static inline std::string _logger_name_prefix{"__csv__"};
   static inline std::atomic<uint64_t> _next_logger_id{0};

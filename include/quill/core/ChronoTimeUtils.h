@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -58,19 +60,7 @@ namespace detail
  */
 QUILL_NODISCARD QUILL_ATTRIBUTE_HOT inline uint64_t get_system_time_ns() noexcept
 {
-#if defined(_WIN32)
-  #if defined(_MSC_VER)
-  return static_cast<uint64_t>(::_Xtime_get_ticks()) * 100ull;
-  #else
-  return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                 std::chrono::system_clock::now().time_since_epoch())
-                                 .count());
-  #endif
-#else
-  struct timespec tp;
-  ::clock_gettime(CLOCK_REALTIME, &tp);
-  return static_cast<uint64_t>(tp.tv_sec) * 1'000'000'000ull + static_cast<uint64_t>(tp.tv_nsec);
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /**
@@ -91,29 +81,7 @@ QUILL_NODISCARD QUILL_ATTRIBUTE_HOT inline uint64_t get_system_time_ns() noexcep
  */
 QUILL_NODISCARD QUILL_ATTRIBUTE_HOT inline uint64_t get_steady_time_ns() noexcept
 {
-#if defined(_WIN32)
-  #if defined(_MSC_VER)
-  static int64_t const qpc_freq = []() noexcept { return ::_Query_perf_frequency(); }();
-
-  int64_t const ticks = ::_Query_perf_counter();
-  int64_t const whole = (ticks / qpc_freq) * 1'000'000'000ll;
-  int64_t const part = (ticks % qpc_freq) * 1'000'000'000ll / qpc_freq;
-  return static_cast<uint64_t>(whole + part);
-  #else
-  return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                 std::chrono::steady_clock::now().time_since_epoch())
-                                 .count());
-  #endif
-#elif defined(__APPLE__)
-  // libc++ on Apple uses CLOCK_MONOTONIC_RAW for steady_clock
-  struct timespec tp;
-  ::clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
-  return static_cast<uint64_t>(tp.tv_sec) * 1'000'000'000ull + static_cast<uint64_t>(tp.tv_nsec);
-#else
-  struct timespec tp;
-  ::clock_gettime(CLOCK_MONOTONIC, &tp);
-  return static_cast<uint64_t>(tp.tv_sec) * 1'000'000'000ull + static_cast<uint64_t>(tp.tv_nsec);
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

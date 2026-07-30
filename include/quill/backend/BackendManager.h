@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -46,9 +48,8 @@ public:
   /***/
   QUILL_EXPORT static BackendManager& instance() noexcept
   {
-    static BackendManager instance;
-    return instance;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   BackendManager(BackendManager const&) = delete;
@@ -65,59 +66,60 @@ private:
   /***/
   QUILL_ATTRIBUTE_COLD void start_backend_thread(BackendOptions const& options)
   {
-    // Start the backend worker
-    _backend_worker.run(options);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_ATTRIBUTE_COLD std::once_flag& get_start_once_flag() noexcept
   {
-    return *_start_once_flag.load();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_ATTRIBUTE_COLD void stop_backend_thread() noexcept
   {
-    _backend_worker.stop();
-
-    auto* new_flag = new std::once_flag();
-    std::once_flag* old_flag = _start_once_flag.exchange(new_flag);
-    delete old_flag;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD uint32_t get_backend_thread_id() const noexcept
   {
-    return _backend_worker.get_backend_thread_id();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  void notify_backend_thread() noexcept { _backend_worker.notify(); }
+  void notify_backend_thread() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD bool is_backend_thread_running() const noexcept
   {
-    return _backend_worker.is_running();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD uint64_t convert_rdtsc_to_epoch_time(uint64_t rdtsc_value) const
   {
-    return _backend_worker.time_since_epoch(rdtsc_value);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD ManualBackendWorker* get_manual_backend_worker() noexcept
   {
-    return &_manual_backend_worker;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   /***/
-  QUILL_NODISCARD bool is_atexit_registered() const noexcept { return _atexit_registered.load(); }
+  QUILL_NODISCARD bool is_atexit_registered() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
-  void set_atexit_registered() noexcept { _atexit_registered.store(true); }
+  void set_atexit_registered() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   Spinlock _stop_spinlock;

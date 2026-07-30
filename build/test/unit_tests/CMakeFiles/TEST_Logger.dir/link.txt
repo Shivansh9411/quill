@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_Logger.dir/LoggerTest.cpp.o -o ../../build/test/TEST_Logger  ../misc/libquill_test_common.a 

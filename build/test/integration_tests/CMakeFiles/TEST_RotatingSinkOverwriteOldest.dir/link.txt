@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_RotatingSinkOverwriteOldest.dir/RotatingSinkOverwriteOldestTest.cpp.o -o ../../build/test/TEST_RotatingSinkOverwriteOldest  ../misc/libquill_test_common.a 

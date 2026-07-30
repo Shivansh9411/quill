@@ -78,18 +78,7 @@ struct Codec<UnorderedSetType<Key, Hash, KeyEqual, Allocator>,
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    Codec<size_t>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, arg.size());
-
-    // This traversal must mirror compute_encoded_size(). For unordered containers that relies on
-    // iterating the same container instance without mutation or rehashing between the two passes.
-    // std::unordered_set elements are always const (key is the value), so moving is not possible.
-    // We always encode by const reference regardless of the container's value category.
-    for (auto const& elem : arg)
-    {
-      Codec<Key>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, elem);
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
   {
@@ -149,9 +138,7 @@ struct Codec<UnorderedSetType<Key, Hash, KeyEqual, Allocator>,
   }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_SignalHandlerLogger.dir/SignalHandlerLoggerTest.cpp.o -o ../../build/test/TEST_SignalHandlerLogger  ../misc/libquill_test_common.a 

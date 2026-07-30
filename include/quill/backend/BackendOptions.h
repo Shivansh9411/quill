@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -27,17 +29,12 @@ namespace detail
 {
 inline void backend_options_default_error_notifier(std::string const& error_message)
 {
-#if !defined(__MINGW32__)
-  std::fprintf(stderr, "%s\n", error_message.data());
-#else
-  // fprintf crashes on mingw gcc 13 for unknown reason
-  std::cerr << error_message.data() << "\n";
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool backend_options_default_check_printable_char(char c) noexcept
 {
-  return (c >= ' ' && c <= '~') || (c == '\n') || (c == '\t') || (c == '\r');
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

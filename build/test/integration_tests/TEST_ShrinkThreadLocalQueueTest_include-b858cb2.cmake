@@ -1,0 +1,5 @@
+if(EXISTS "/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_ShrinkThreadLocalQueueTest_tests-b858cb2.cmake")
+  include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_ShrinkThreadLocalQueueTest_tests-b858cb2.cmake")
+else()
+  add_test(TEST_ShrinkThreadLocalQueueTest_NOT_BUILT-b858cb2 TEST_ShrinkThreadLocalQueueTest_NOT_BUILT-b858cb2)
+endif()

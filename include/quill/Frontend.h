@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -45,13 +47,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD static void preallocate()
   {
-    auto const volatile spsc_queue_capacity = detail::get_local_thread_context<TFrontendOptions>()
-                                                ->template get_spsc_queue<TFrontendOptions::queue_type>()
-                                                .capacity();
-
-    // On windows and c++17, QUILL_MAYBE_UNUSED won't work
-    (void)spsc_queue_capacity;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Shrink the thread-local SPSC queue to the specified target capacity.
@@ -72,13 +69,8 @@ public:
    */
   static void shrink_thread_local_queue(size_t capacity)
   {
-    if constexpr (logger_t::using_unbounded_queue)
-    {
-      detail::get_local_thread_context<TFrontendOptions>()
-        ->template get_spsc_queue<TFrontendOptions::queue_type>()
-        .shrink(capacity);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Retrieve the current capacity of the thread-local SPSC queue.
@@ -97,19 +89,8 @@ public:
    */
   QUILL_NODISCARD static size_t get_thread_local_queue_capacity()
   {
-    if constexpr (logger_t::using_unbounded_queue)
-    {
-      return detail::get_local_thread_context<TFrontendOptions>()
-        ->template get_spsc_queue<TFrontendOptions::queue_type>()
-        .producer_capacity();
-    }
-    else
-    {
-      return detail::get_local_thread_context<TFrontendOptions>()
-        ->template get_spsc_queue<TFrontendOptions::queue_type>()
-        .capacity();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new sink with the specified name.
@@ -122,8 +103,8 @@ public:
   template <typename TSink, typename... Args>
   static std::shared_ptr<Sink> create_sink(std::string const& sink_name, Args&&... args)
   {
-    return detail::SinkManager::instance().create_sink<TSink>(sink_name, static_cast<Args&&>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new sink or retrieves an existing one with the specified name.
@@ -142,8 +123,8 @@ public:
   template <typename TSink, typename... Args>
   static std::shared_ptr<Sink> create_or_get_sink(std::string const& sink_name, Args&&... args)
   {
-    return detail::SinkManager::instance().create_or_get_sink<TSink>(sink_name, static_cast<Args&&>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Retrieves an existing sink with the specified name.
@@ -154,8 +135,8 @@ public:
    */
   QUILL_NODISCARD static std::shared_ptr<Sink> get_sink(std::string const& sink_name)
   {
-    return detail::SinkManager::instance().get_sink(sink_name);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Registers a new runtime metric and returns owned metadata for it.
@@ -172,8 +153,8 @@ public:
                                                              std::string const& metric_name,
                                                              std::vector<MetricLabel> const& labels = {})
   {
-    return detail::MetricManager::instance().create_metric(metric_key, metric_name, labels);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Registers a runtime metric or returns the existing MetricMetadata pointer.
@@ -189,8 +170,8 @@ public:
                                                                     std::string const& metric_name,
                                                                     std::vector<MetricLabel> const& labels = {})
   {
-    return detail::MetricManager::instance().create_or_get_metric(metric_key, metric_name, labels);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Looks up an existing metric.
@@ -200,8 +181,8 @@ public:
    */
   QUILL_NODISCARD static MetricMetadata const* get_metric(std::string const& metric_key)
   {
-    return detail::MetricManager::instance().get_metric(metric_key);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger with the specified name.
@@ -220,13 +201,8 @@ public:
                                  ClockSourceType clock_source = ClockSourceType::Tsc,
                                  UserClockSource* user_clock = nullptr)
   {
-    std::vector<std::shared_ptr<Sink>> sinks;
-    sinks.push_back(static_cast<std::shared_ptr<Sink>&&>(sink));
-
-    return _cast_to_logger(detail::LoggerManager::instance().create_logger<logger_t>(
-      logger_name, static_cast<std::vector<std::shared_ptr<Sink>>&&>(sinks),
-      pattern_formatter_options, clock_source, user_clock));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger with the specified name and multiple sinks.
@@ -244,10 +220,8 @@ public:
                                  ClockSourceType clock_source = ClockSourceType::Tsc,
                                  UserClockSource* user_clock = nullptr)
   {
-    return _cast_to_logger(detail::LoggerManager::instance().create_logger<logger_t>(
-      logger_name, static_cast<std::vector<std::shared_ptr<Sink>>&&>(sinks),
-      pattern_formatter_options, clock_source, user_clock));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger with the specified name and multiple sinks.
@@ -266,9 +240,8 @@ public:
                                  ClockSourceType clock_source = ClockSourceType::Tsc,
                                  UserClockSource* user_clock = nullptr)
   {
-    return create_logger(logger_name, std::vector<std::shared_ptr<Sink>>{sinks},
-                         pattern_formatter_options, clock_source, user_clock);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger or retrieves an existing one with the specified name.
@@ -292,13 +265,8 @@ public:
                                         ClockSourceType clock_source = ClockSourceType::Tsc,
                                         UserClockSource* user_clock = nullptr)
   {
-    std::vector<std::shared_ptr<Sink>> sinks;
-    sinks.push_back(static_cast<std::shared_ptr<Sink>&&>(sink));
-
-    return _cast_to_logger(detail::LoggerManager::instance().create_or_get_logger<logger_t>(
-      logger_name, static_cast<std::vector<std::shared_ptr<Sink>>&&>(sinks),
-      pattern_formatter_options, clock_source, user_clock));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger or retrieves an existing one with the specified name and multiple sinks.
@@ -320,10 +288,8 @@ public:
     PatternFormatterOptions const& pattern_formatter_options = PatternFormatterOptions{},
     ClockSourceType clock_source = ClockSourceType::Tsc, UserClockSource* user_clock = nullptr)
   {
-    return _cast_to_logger(detail::LoggerManager::instance().create_or_get_logger<logger_t>(
-      logger_name, static_cast<std::vector<std::shared_ptr<Sink>>&&>(sinks),
-      pattern_formatter_options, clock_source, user_clock));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger or retrieves an existing one with the specified name and multiple sinks.
@@ -345,9 +311,8 @@ public:
     PatternFormatterOptions const& pattern_formatter_options = PatternFormatterOptions{},
     ClockSourceType clock_source = ClockSourceType::Tsc, UserClockSource* user_clock = nullptr)
   {
-    return create_or_get_logger(logger_name, std::vector<std::shared_ptr<Sink>>{sinks},
-                                pattern_formatter_options, clock_source, user_clock);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Creates a new logger or retrieves an existing one that shares the same options as the specified logger.
@@ -365,18 +330,8 @@ public:
    */
   static logger_t* create_or_get_logger(std::string const& logger_name, detail::LoggerBase* source_logger = nullptr)
   {
-    detail::LoggerBase* logger_base =
-      detail::LoggerManager::instance().create_or_get_logger<logger_t>(logger_name, source_logger);
-
-    if (QUILL_UNLIKELY(!logger_base))
-    {
-      QUILL_THROW(QuillError{
-        "create_or_get_logger(logger_name, source_logger) requires a valid source_logger when "
-        "the logger does not already exist"});
-    }
-
-    return _cast_to_logger(logger_base);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Asynchronously removes the specified logger.
@@ -396,13 +351,8 @@ public:
    */
   static void remove_logger(detail::LoggerBase* logger)
   {
-    if (!logger)
-    {
-      return;
-    }
-
-    detail::LoggerManager::instance().remove_logger(logger);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Asynchronously removes the specified logger and blocks until removal is complete.
@@ -423,52 +373,8 @@ public:
    */
   static void remove_logger_blocking(logger_t* logger, uint32_t sleep_duration_ns = 100)
   {
-    if (!logger)
-    {
-      return;
-    }
-
-    if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-    {
-      QUILL_THROW(QuillError{
-        "Frontend::remove_logger_blocking() cannot be called from the backend worker thread"});
-    }
-
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::LoggerRemovalRequest};
-
-    std::atomic<bool> logger_removal_complete{false};
-    std::atomic<bool>* logger_removal_complete_ptr = &logger_removal_complete;
-
-    while (!logger->template log_statement<false>(
-      &macro_metadata, reinterpret_cast<uintptr_t>(logger_removal_complete_ptr), logger->get_logger_name()))
-    {
-      // We do not want to drop the message if a dropping queue is used
-      if (sleep_duration_ns > 0)
-      {
-        detail::sleep_for_ns(sleep_duration_ns);
-      }
-      else
-      {
-        detail::yield_thread();
-      }
-    }
-
-    detail::LoggerManager::instance().remove_logger(logger);
-
-    while (!logger_removal_complete.load())
-    {
-      // The caller thread keeps checking the flag until the logger is removed
-      if (sleep_duration_ns > 0)
-      {
-        detail::sleep_for_ns(sleep_duration_ns);
-      }
-      else
-      {
-        detail::yield_thread();
-      }
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Retrieves an existing logger with the specified name.
@@ -483,9 +389,8 @@ public:
    */
   QUILL_NODISCARD static logger_t* get_logger(std::string const& logger_name)
   {
-    detail::LoggerBase* logger = detail::LoggerManager::instance().get_logger(logger_name);
-    return logger ? _cast_to_logger(logger) : nullptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Retrieves a map of all registered valid loggers.
@@ -495,17 +400,8 @@ public:
    */
   QUILL_NODISCARD static std::vector<logger_t*> get_all_loggers()
   {
-    std::vector<detail::LoggerBase*> logger_bases = detail::LoggerManager::instance().get_all_loggers();
-
-    std::vector<logger_t*> loggers;
-
-    for (auto const& logger_base : logger_bases)
-    {
-      loggers.push_back(_cast_to_logger(logger_base));
-    }
-
-    return loggers;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the first valid logger that is found. This is useful when you do not want to use the
@@ -515,9 +411,8 @@ public:
    */
   QUILL_NODISCARD static logger_t* get_valid_logger() noexcept
   {
-    detail::LoggerBase* logger = detail::LoggerManager::instance().get_valid_logger();
-    return logger ? _cast_to_logger(logger) : nullptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Counts the number of existing loggers, including any invalidated loggers.
@@ -527,31 +422,14 @@ public:
    */
   QUILL_NODISCARD static size_t get_number_of_loggers() noexcept
   {
-    return detail::LoggerManager::instance().get_number_of_loggers();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   QUILL_NODISCARD static logger_t* _cast_to_logger(detail::LoggerBase* logger_base)
   {
-    QUILL_ASSERT(logger_base, "logger_base is nullptr in Frontend::_cast_to_logger()");
-
-#if QUILL_USE_RTTI
-    // MSVC may warn that a variable with the same name is hidden by this declaration,
-    // so the variable is prefixed with an underscore ('_') to avoid shadowing.
-    auto* _logger_cast = dynamic_cast<logger_t*>(logger_base);
-
-    if (QUILL_UNLIKELY(!_logger_cast))
-    {
-      QUILL_THROW(QuillError{"Failed to cast logger. Invalid logger type."});
-    }
-#else
-    // MSVC may warn that a variable with the same name is hidden by this declaration,
-    // so the variable is prefixed with an underscore ('_') to avoid shadowing.
-    auto* _logger_cast = static_cast<logger_t*>(logger_base);
-#endif
-
-    return _logger_cast;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 using Frontend = FrontendImpl<FrontendOptions>;

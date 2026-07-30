@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_ErrorNotifierDisabled.dir/ErrorNotifierDisabledTest.cpp.o -o ../../build/test/TEST_ErrorNotifierDisabled  ../misc/libquill_test_common.a 

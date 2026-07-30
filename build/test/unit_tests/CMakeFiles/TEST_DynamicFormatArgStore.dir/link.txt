@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_DynamicFormatArgStore.dir/DynamicFormatArgStoreTest.cpp.o -o ../../build/test/TEST_DynamicFormatArgStore  ../misc/libquill_test_common.a 

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_CompileActiveLogLevel.dir/CompileActiveLogLevelTest.cpp.o -o ../../build/test/TEST_CompileActiveLogLevel  ../misc/libquill_test_common.a 

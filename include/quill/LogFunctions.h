@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -62,9 +64,8 @@ struct Tags
    */
   explicit Tags(char const* tag)
   {
-    append_tag(tag);
-    _append_trailing_space_if_needed();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Constructor for multiple tags
@@ -75,47 +76,26 @@ struct Tags
   template <typename... RestTags>
   Tags(char const* first_tag, char const* second_tag, RestTags... rest_tags)
   {
-    static_assert(std::conjunction_v<std::is_same<char const*, RestTags>...>,
-                  "All tag parameters must be of type 'char const*'");
-
-    append_tag(first_tag);
-    append_tag(second_tag);
-    (append_tag(rest_tags), ...);
-    _append_trailing_space_if_needed();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Get the combined tags string
-  QUILL_NODISCARD char const* value() const noexcept { return _value.c_str(); }
+  QUILL_NODISCARD char const* value() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _value;
 
   void append_tag(char const* tag)
   {
-    if (QUILL_UNLIKELY(!tag))
-    {
-      return;
-    }
-
-    if (!_value.empty())
-    {
-      _value += " #";
-    }
-    else
-    {
-      _value += '#';
-    }
-
-    _value += tag;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void _append_trailing_space_if_needed()
   {
-    if (!_value.empty())
-    {
-      _value += ' ';
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -123,14 +103,14 @@ struct tracel3
 {
   tracel3(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::TraceL3, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   tracel3(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
           SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::TraceL3, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -144,14 +124,14 @@ struct tracel2
 {
   tracel2(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::TraceL2, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   tracel2(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
           SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::TraceL2, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -165,14 +145,14 @@ struct tracel1
 {
   tracel1(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::TraceL1, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   tracel1(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
           SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::TraceL1, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -186,14 +166,14 @@ struct debug
 {
   debug(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Debug, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   debug(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
         SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Debug, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -207,14 +187,14 @@ struct info
 {
   info(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Info, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   info(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
        SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Info, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -228,14 +208,14 @@ struct notice
 {
   notice(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Notice, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   notice(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
          SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Notice, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -249,14 +229,14 @@ struct warning
 {
   warning(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Warning, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   warning(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
           SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Warning, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -270,14 +250,14 @@ struct error
 {
   error(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Error, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   error(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
         SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Error, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -291,14 +271,14 @@ struct critical
 {
   critical(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Critical, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   critical(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
            SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Critical, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -312,14 +292,14 @@ struct backtrace
 {
   backtrace(TLogger* logger, char const* fmt, Args&&... args, SourceLocation location = SourceLocation::current())
   {
-    log(logger, "", LogLevel::Backtrace, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   backtrace(TLogger* logger, Tags const& tags, char const* fmt, Args&&... args,
             SourceLocation location = SourceLocation::current())
   {
-    log(logger, tags.value(), LogLevel::Backtrace, fmt, location, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename TLogger, typename... Args>
@@ -333,21 +313,7 @@ template <typename TLogger, typename... Args>
 QUILL_ATTRIBUTE_HOT void log(TLogger* logger, char const* tags, LogLevel log_level, char const* fmt,
                              SourceLocation const& location, Args&&... args)
 {
-  if (QUILL_UNLIKELY(!logger))
-  {
-    return;
-  }
-
-  static constexpr MacroMetadata macro_metadata{
-    "[placeholder]", "[placeholder]", "[placeholder]",
-    nullptr,         LogLevel::None,  MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy};
-
-  if (logger->should_log_statement(log_level))
-  {
-    logger->template log_statement_runtime_metadata<true>(
-      &macro_metadata, fmt, location.file_name(), location.function_name(), tags, location.line(),
-      log_level, std::forward<Args>(args)...);
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 QUILL_END_EXPORT

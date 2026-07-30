@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_StdUnorderedMultiSetLogging.dir/StdUnorderedMultiSetLoggingTest.cpp.o -o ../../build/test/TEST_StdUnorderedMultiSetLogging  ../misc/libquill_test_common.a 

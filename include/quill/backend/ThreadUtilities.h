@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -149,59 +151,7 @@ ReturnT callRunTimeDynamicLinkedFunction(std::string const& dll_name,
  */
 QUILL_NODISCARD QUILL_EXPORT QUILL_ATTRIBUTE_USED inline std::string get_thread_name()
 {
-#if defined(__CYGWIN__) || defined(__MINGW32__) || defined(__MINGW64__) || defined(__ANDROID__) || \
-  defined(QUILL_NO_THREAD_NAME_SUPPORT)
-  // Disabled on MINGW / Cygwin.
-  return std::string{"ThreadNameDisabled"};
-#elif defined(_WIN32)
-  PWSTR data = nullptr;
-  typedef HRESULT(WINAPI * GetThreadDescriptionSignature)(HANDLE, PWSTR*);
-
-  // KernelBase.dll is always loaded in every Windows process
-  HMODULE const hinstLibrary = ::GetModuleHandleW(L"KernelBase.dll");
-
-  if (!hinstLibrary)
-  {
-    return std::string{"ThreadNameDisabled"};
-  }
-
-  FARPROC const proc_address = GetProcAddress(hinstLibrary, "GetThreadDescription");
-
-  if (!proc_address)
-  {
-    return std::string{"ThreadNameDisabled"};
-  }
-
-  GetThreadDescriptionSignature callable;
-  std::memcpy(&callable, &proc_address, sizeof(proc_address));
-
-  HRESULT const hr = callable(GetCurrentThread(), &data);
-
-  if (FAILED(hr) || QUILL_UNLIKELY(data == nullptr))
-  {
-    return std::string{"ThreadNameDisabled"};
-  }
-
-  std::wstring const wide_name{data, wcsnlen_s(data, 256)};
-  LocalFree(data);
-  return ws2s(wide_name);
-#else
-  // Apple, linux
-  char thread_name[16] = {'\0'};
-  #if defined(__OpenBSD__) || defined(__FreeBSD__)
-  pthread_get_name_np(pthread_self(), &thread_name[0], 16);
-  #else
-  auto res = pthread_getname_np(pthread_self(), &thread_name[0], 16);
-  if (res != 0)
-  {
-    // This runs on each thread's first log statement, and glibc reads the name from procfs;
-    // degrade gracefully like the Windows branch instead of failing the log statement in
-    // /proc-less environments (minimal containers, chroots)
-    return std::string{"ThreadNameDisabled"};
-  }
-  #endif
-  return std::string{&thread_name[0], strlen(&thread_name[0])};
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if defined(QUILL_USE_SEQUENTIAL_THREAD_ID)
@@ -215,38 +165,7 @@ extern QUILL_THREAD_LOCAL uint32_t g_cached_thread_id;
  */
 QUILL_NODISCARD QUILL_EXPORT QUILL_ATTRIBUTE_USED inline uint32_t get_thread_id() noexcept
 {
-#if defined(QUILL_USE_SEQUENTIAL_THREAD_ID)
-  if (QUILL_LIKELY(g_cached_thread_id != 0u))
-  {
-    return g_cached_thread_id;
-  }
-
-  g_cached_thread_id = g_next_thread_id.fetch_add(1u, std::memory_order_relaxed) + 1u;
-  return g_cached_thread_id;
-#elif defined(__CYGWIN__)
-  // get thread id on cygwin not supported
-  return 0;
-#elif defined(_WIN32)
-  return static_cast<uint32_t>(GetCurrentThreadId());
-#elif defined(__linux__)
-  return static_cast<uint32_t>(::syscall(SYS_gettid));
-#elif defined(__APPLE__)
-  uint64_t tid64;
-  pthread_threadid_np(nullptr, &tid64);
-  return static_cast<uint32_t>(tid64);
-#elif defined(__NetBSD__)
-  return static_cast<uint32_t>(_lwp_self());
-#elif defined(__FreeBSD__)
-  long lwpid;
-  thr_self(&lwpid);
-  return static_cast<uint32_t>(lwpid);
-#elif defined(__DragonFly__)
-  return static_cast<uint32_t>(lwp_gettid());
-#elif defined(__OpenBSD__)
-  return static_cast<uint32_t>(getthrid());
-#else
-  return reinterpret_cast<uintptr_t>(pthread_self()); // (Ab)use pthread_self as a last resort option
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 } // namespace detail

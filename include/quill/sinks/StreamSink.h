@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -101,24 +103,8 @@ public:
       _file(file),
       _file_event_notifier(std::move(file_event_notifier))
   {
-    // reserve stdout and stderr as filenames
-    if (_filename == std::string{"stdout"})
-    {
-      _file = stdout;
-    }
-    else if (_filename == std::string{"stderr"})
-    {
-      _file = stderr;
-    }
-    else if (_filename == std::string{"/dev/null"})
-    {
-      _is_null = true;
-    }
-    else
-    {
-      _filename = detail::normalize_file_sink_path(_filename);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~StreamSink() override = default;
 
@@ -134,47 +120,32 @@ public:
                                      std::vector<std::pair<std::string, std::string>> const* /* named_args */,
                                      std::string_view /* log_message */, std::string_view log_statement) override
   {
-    if (QUILL_UNLIKELY(!_file))
-    {
-      // FileSink::flush() tries to re-open a deleted file and if it fails _file can be null
-      return;
-    }
-
-    if (_file_event_notifier.before_write)
-    {
-      std::string const user_log_statement = _file_event_notifier.before_write(log_statement);
-      _write_statement(user_log_statement);
-    }
-    else
-    {
-      _write_statement(log_statement);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Flushes the stream
    */
   QUILL_ATTRIBUTE_HOT void flush_sink() override
   {
-    if (!_write_occurred || !_file)
-    {
-      return;
-    }
-
-    flush();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Returns the name of the file
    * @return The name of the file
    */
-  QUILL_NODISCARD virtual fs::path const& get_filename() const noexcept { return _filename; }
+  QUILL_NODISCARD virtual fs::path const& get_filename() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Checks if the stream is null
    * @return True if the stream is null, false otherwise
    */
-  QUILL_NODISCARD bool is_null() const noexcept { return _is_null; }
+  QUILL_NODISCARD bool is_null() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Writes data safely to the stream
@@ -185,74 +156,8 @@ public:
    */
   QUILL_ATTRIBUTE_HOT static void safe_fwrite(void const* ptr, size_t size, size_t count, FILE* stream)
   {
-    size_t const total_bytes = size * count;
-    size_t bytes_written = 0;
-
-    while (bytes_written < total_bytes)
-    {
-      auto const* current_ptr = static_cast<char const*>(ptr) + bytes_written;
-      size_t const remaining = total_bytes - bytes_written;
-
-#if defined(_WIN32)
-      // On Windows, using fwrite to non-binary stream (stdout/stderr) results in \r\r\n
-      // Instead, use WriteFile for console streams
-      if ((stream == stdout) || (stream == stderr))
-      {
-        HANDLE const handle = reinterpret_cast<HANDLE>(::_get_osfhandle(::_fileno(stream)));
-
-        if (QUILL_LIKELY(handle != INVALID_HANDLE_VALUE))
-        {
-          constexpr size_t max_dword = static_cast<size_t>(~DWORD{0});
-          auto const total_bytes_remaining = static_cast<DWORD>(std::min<size_t>(remaining, max_dword));
-          DWORD bytes_written_this_call = 0;
-
-          if (QUILL_UNLIKELY(::WriteFile(handle, current_ptr, total_bytes_remaining,
-                                         &bytes_written_this_call, nullptr) == 0))
-          {
-            QUILL_THROW(QuillError{std::string{"WriteFile failed. GetLastError: "} +
-                                   std::to_string(::GetLastError())});
-          }
-
-          if (QUILL_UNLIKELY(bytes_written_this_call == 0))
-          {
-            QUILL_THROW(QuillError{"WriteFile returned 0 bytes written without error"});
-          }
-
-          bytes_written += bytes_written_this_call;
-          continue;
-        }
-
-        // Fall through to fwrite if the handle is invalid (e.g., no console attached)
-      }
-#endif
-
-      size_t const written = std::fwrite(current_ptr, 1, remaining, stream);
-
-      if (QUILL_UNLIKELY(written < remaining))
-      {
-        // Partial write or error
-        if (ferror(stream))
-        {
-          int const saved_errno = errno;
-          std::clearerr(stream); // Reset error state
-          QUILL_THROW(QuillError{std::string{"fwrite failed errno: "} + std::to_string(saved_errno) +
-                                 " error: " + std::strerror(saved_errno)});
-        }
-
-        if (written == 0)
-        {
-          // Zero bytes written without error is unusual - treat as fatal to avoid infinite loop
-          QUILL_THROW(
-            QuillError{std::string{"fwrite returned 0 bytes written without error - stream may be "
-                                   "at EOF or in invalid state"}});
-        }
-
-        // Partial write succeeded - continue with remaining bytes
-      }
-
-      bytes_written += written;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   QUILL_NODISCARD virtual size_t estimate_write_size(
@@ -263,50 +168,33 @@ protected:
     std::vector<std::pair<std::string, std::string>> const* /* named_args */,
     std::string_view /* log_message */, std::string_view log_statement)
   {
-    return log_statement.size();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Discards any state estimate_write_size() may have cached for the write that follows it.
    * Called when that write is abandoned (e.g. an exception during file rotation) so a later,
    * unrelated record cannot consume the stale cached state.
    */
-  void discard_write_estimate() noexcept {}
+  void discard_write_estimate() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Writes an already transformed statement without invoking before_write again.
    */
   QUILL_ATTRIBUTE_HOT void _write_statement(std::string_view statement)
   {
-    safe_fwrite(statement.data(), sizeof(char), statement.size(), _file);
-    _file_size += statement.size();
-    _write_occurred = true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Flushes the stream
    */
   QUILL_ATTRIBUTE_HOT void flush()
   {
-    // Retry on EINTR — a signal delivered during fflush() causes it to fail transiently.
-    int result{0};
-    do
-    {
-      result = std::fflush(_file);
-    } while (result != 0 && errno == EINTR);
-
-    if (QUILL_LIKELY(result == 0))
-    {
-      _write_occurred = false;
-    }
-    else
-    {
-      int const saved_errno = errno;
-      std::clearerr(_file); // Reset error state
-      QUILL_THROW(QuillError{std::string{"fflush failed errno: "} + std::to_string(saved_errno) +
-                             " error: " + std::strerror(saved_errno)});
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   fs::path _filename;

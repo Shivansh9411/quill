@@ -1,0 +1,5 @@
+if(EXISTS "/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_SinkFlushReason_tests-b858cb2.cmake")
+  include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_SinkFlushReason_tests-b858cb2.cmake")
+else()
+  add_test(TEST_SinkFlushReason_NOT_BUILT-b858cb2 TEST_SinkFlushReason_NOT_BUILT-b858cb2)
+endif()

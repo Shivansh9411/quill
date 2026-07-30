@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_RuntimeMetadata.dir/RuntimeMetadataTest.cpp.o -o ../../build/test/TEST_RuntimeMetadata  ../misc/libquill_test_common.a 

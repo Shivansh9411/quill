@@ -68,39 +68,7 @@ public:
   template <typename Arg>
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, Arg&& arg)
-  {
-    Codec<size_t>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, arg.size());
-
-    if constexpr (use_memcpy_fast_path)
-    {
-      // Built-in arithmetic types don't require iteration.
-      // Note: Enums are excluded as they may have custom Codecs (e.g., DirectFormatCodec).
-      // std::vector<bool> is also excluded because it is not backed by a contiguous bool array.
-      if (!arg.empty())
-      {
-        std::memcpy(buffer, arg.data(), sizeof(T) * arg.size());
-      }
-      buffer += sizeof(T) * arg.size();
-    }
-    else
-    {
-      if constexpr (std::is_rvalue_reference_v<Arg&&>)
-      {
-        for (auto&& elem : arg)
-        {
-          Codec<T>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index,
-                           std::move(elem));
-        }
-      }
-      else
-      {
-        for (auto const& elem : arg)
-        {
-          Codec<T>::encode(buffer, conditional_arg_size_cache, conditional_arg_size_cache_index, elem);
-        }
-      }
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static auto decode_arg(std::byte*& buffer)
   {
@@ -153,9 +121,7 @@ public:
   }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

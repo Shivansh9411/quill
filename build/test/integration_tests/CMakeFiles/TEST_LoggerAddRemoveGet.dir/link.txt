@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_LoggerAddRemoveGet.dir/LoggerAddRemoveGetTest.cpp.o -o ../../build/test/TEST_LoggerAddRemoveGet  ../misc/libquill_test_common.a 

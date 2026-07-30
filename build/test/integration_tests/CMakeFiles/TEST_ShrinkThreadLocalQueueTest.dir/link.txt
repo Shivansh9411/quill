@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_ShrinkThreadLocalQueueTest.dir/ShrinkThreadLocalQueueTest.cpp.o -o ../../build/test/TEST_ShrinkThreadLocalQueueTest  ../misc/libquill_test_common.a 

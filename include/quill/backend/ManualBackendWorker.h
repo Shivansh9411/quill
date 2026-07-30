@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -33,7 +35,8 @@ public:
   explicit ManualBackendWorker(detail::BackendWorker* backend_worker)
     : _backend_worker(backend_worker)
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ManualBackendWorker(ManualBackendWorker const&) = delete;
   ManualBackendWorker& operator=(ManualBackendWorker const&) = delete;
@@ -56,13 +59,8 @@ public:
    */
   void init(BackendOptions options)
   {
-    QUILL_ASSERT(!_started, "ManualBackendWorker::init() must not be called more than once");
-
-    options.sleep_duration = std::chrono::nanoseconds{0};
-    options.enable_yield_when_idle = false;
-    _backend_worker->_init(options);
-    _started = true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Flushes remaining frontend queues and marks the manual backend worker as stopped.
@@ -74,19 +72,8 @@ public:
    */
   void shutdown()
   {
-    if (!_started)
-    {
-      return;
-    }
-
-    QUILL_ASSERT(_backend_worker->_worker_thread_id.load() == detail::get_thread_id(),
-                 "ManualBackendWorker::shutdown() must be called from the same thread that "
-                 "called init()");
-
-    _backend_worker->_exit();
-    _backend_worker->_worker_thread_id.store(0);
-    _started = false;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Polls all thread-local SPSC queues and caches the log statements, processing and
@@ -98,30 +85,8 @@ public:
    */
   void poll_one()
   {
-    QUILL_ASSERT(
-      _backend_worker->_options.sleep_duration.count() == 0,
-      "ManualBackendWorker::poll_one() requires init() to be called first with sleep_duration = 0");
-    QUILL_ASSERT(_backend_worker->_options.enable_yield_when_idle == false,
-                 "ManualBackendWorker::poll_one() requires init() to be called first with "
-                 "enable_yield_when_idle = false");
-    QUILL_ASSERT(_backend_worker->_worker_thread_id.load() != 0,
-                 "ManualBackendWorker::poll_one() requires init() to be called first");
-    QUILL_ASSERT(_backend_worker->_worker_thread_id.load() == detail::get_thread_id(),
-                 "ManualBackendWorker::poll_one() must always be called from the same thread");
-
-    QUILL_TRY { _backend_worker->_poll(); }
-#if !defined(QUILL_NO_EXCEPTIONS)
-    QUILL_CATCH(std::exception const& e)
-    {
-      detail::BackendWorker::_notify_error(_backend_worker->_options.error_notifier, e.what());
-    }
-    QUILL_CATCH_ALL()
-    {
-      detail::BackendWorker::_notify_error(_backend_worker->_options.error_notifier,
-                                           std::string{"Caught unhandled exception."});
-    }
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Continuously polls the backend worker until all queues are empty.
@@ -130,11 +95,8 @@ public:
    */
   void poll()
   {
-    while (!_backend_worker->_check_frontend_queues_and_cached_transit_events_empty())
-    {
-      poll_one();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * This function behaves like `poll()` but will stop polling if the specified timeout duration is reached before
@@ -142,19 +104,8 @@ public:
    */
   void poll(std::chrono::microseconds timeout)
   {
-    auto const start = std::chrono::steady_clock::now();
-    while (!_backend_worker->_check_frontend_queues_and_cached_transit_events_empty())
-    {
-      poll_one();
-
-      auto const now = std::chrono::steady_clock::now();
-
-      if ((now - start) > timeout)
-      {
-        break;
-      }
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   detail::BackendWorker* _backend_worker;

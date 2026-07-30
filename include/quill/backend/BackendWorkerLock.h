@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -57,130 +59,8 @@ public:
   /***/
   explicit BackendWorkerLock(std::string const& pid)
   {
-#if defined(_WIN32)
-    std::string name = "Local\\QuillBackendLock" + pid;
-
-    // Create a named mutex. If it already exists in this process, the flag ERROR_ALREADY_EXISTS is set.
-    _handle = CreateMutexA(nullptr, TRUE, name.data());
-
-    if (_handle == nullptr)
-    {
-      QUILL_THROW(QuillError{"Failed to create mutex '" + name + "'"});
-    }
-
-    if (GetLastError() == ERROR_ALREADY_EXISTS)
-    {
-      // Another instance in the same process already holds the lock.
-      CloseHandle(_handle);
-      _handle = nullptr;
-
-      QUILL_THROW(QuillError{
-        "Duplicate backend worker thread detected. This indicates that the logging library has "
-        "been compiled into multiple binary modules (for instance, one module using a static build "
-        "and another using a shared build), resulting in separate instances of the backend worker. "
-        "Please build and link the logging library uniformly as a shared library with exported "
-        "symbols to ensure a single backend instance."});
-    }
-#elif defined(__ANDROID__)
-    // disabled
-#else
-    std::string path = "/tmp/QuillBackendLock" + pid;
-
-    // Open or create the lock file. The file itself is just a vessel for the kernel lock.
-    // Retry on EINTR and transient errors. The lock is a diagnostic aid — if we ultimately
-    // cannot open the file, skip the check rather than crashing the application.
-    constexpr int max_retries{3};
-    constexpr uint64_t retry_delay_ns{100000000}; // 100 ms
-
-    int fd{-1};
-    for (int attempt = 0; attempt < max_retries; ++attempt)
-    {
-      do
-      {
-        // O_CLOEXEC prevents the flock from leaking into fork/exec'd children, which would keep
-        // the lock alive after this process exits and falsely report a duplicate backend for an
-        // unrelated process that recycles the pid. O_NOFOLLOW refuses to open the predictable
-        // /tmp path through a symlink planted by another local user; the failure is then treated
-        // like any other open failure below and the check is skipped
-        fd = open(path.data(), O_CREAT | O_RDWR | O_CLOEXEC | O_NOFOLLOW, 0644);
-      } while (fd == -1 && errno == EINTR);
-
-      if (fd != -1)
-      {
-        break;
-      }
-
-      if (attempt < max_retries - 1)
-      {
-        sleep_for_ns(retry_delay_ns);
-      }
-    }
-
-    if (fd == -1)
-    {
-      return;
-    }
-
-    _fd = fd;
-    _path = path;
-
-    // Try to acquire an exclusive lock without blocking.
-    // Each open() creates a separate file description, so two BackendWorkerLock instances
-    // in the same process get independent locks. flock returns -1 with errno EWOULDBLOCK
-    // if the lock is already held.
-    // Retry on EINTR and transient errors, but EWOULDBLOCK means a genuine duplicate.
-    int flock_err{0};
-    for (int attempt = 0; attempt < max_retries; ++attempt)
-    {
-      int ret{0};
-      do
-      {
-        ret = flock(_fd, LOCK_EX | LOCK_NB);
-      } while (ret != 0 && errno == EINTR);
-
-      if (ret == 0)
-      {
-        flock_err = 0;
-        break;
-      }
-
-      flock_err = errno;
-
-      if (flock_err == EWOULDBLOCK)
-      {
-        // The lock is genuinely held by another instance — no point retrying.
-        break;
-      }
-
-      if (attempt < max_retries - 1)
-      {
-        sleep_for_ns(retry_delay_ns);
-      }
-    }
-
-    if (flock_err != 0)
-    {
-      close(_fd);
-      _fd = -1;
-
-      if (flock_err == EWOULDBLOCK)
-      {
-        QUILL_THROW(QuillError{
-          "Duplicate backend worker thread detected. This indicates that the logging library has "
-          "been compiled into multiple binary modules (for instance, one module using a static "
-          "build "
-          "and another using a shared build), resulting in separate instances of the backend "
-          "worker. "
-          "Please build and link the logging library uniformly as a shared library with exported "
-          "symbols to ensure a single backend instance."});
-      }
-
-      // For any other flock() error (e.g. EIO, ENOMEM, ENOLCK) that persists after
-      // retries, the lock is only a diagnostic aid. Skip the check rather than
-      // crashing the application.
-    }
-#endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   ~BackendWorkerLock()

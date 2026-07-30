@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_FileSink.dir/FileSinkTest.cpp.o -o ../../build/test/TEST_FileSink  ../misc/libquill_test_common.a 

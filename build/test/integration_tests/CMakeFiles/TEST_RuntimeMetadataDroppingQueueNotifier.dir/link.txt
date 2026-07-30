@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_RuntimeMetadataDroppingQueueNotifier.dir/RuntimeMetadataDroppingQueueNotifierTest.cpp.o -o ../../build/test/TEST_RuntimeMetadataDroppingQueueNotifier  ../misc/libquill_test_common.a 

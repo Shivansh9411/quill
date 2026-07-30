@@ -1,3 +1,4 @@
+#include <stdexcept>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -56,7 +57,9 @@ public:
   class Colours
   {
   public:
-    Colours() { apply_default_colours(); }
+    Colours() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ~Colours() = default;
 
@@ -65,17 +68,8 @@ public:
      */
     void apply_default_colours()
     {
-      assign_colour_to_log_level(LogLevel::TraceL3, white);
-      assign_colour_to_log_level(LogLevel::TraceL2, white);
-      assign_colour_to_log_level(LogLevel::TraceL1, white);
-      assign_colour_to_log_level(LogLevel::Debug, cyan);
-      assign_colour_to_log_level(LogLevel::Info, green);
-      assign_colour_to_log_level(LogLevel::Notice, white_bold);
-      assign_colour_to_log_level(LogLevel::Warning, yellow_bold);
-      assign_colour_to_log_level(LogLevel::Error, red_bold);
-      assign_colour_to_log_level(LogLevel::Critical, bold_on_red);
-      assign_colour_to_log_level(LogLevel::Backtrace, magenta);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /**
      * Sets a custom colour per log level
@@ -84,20 +78,20 @@ public:
      */
     void assign_colour_to_log_level(LogLevel log_level, std::string_view colour)
     {
-      auto const log_lvl = static_cast<uint32_t>(log_level);
-      _log_level_colours[log_lvl] = colour;
-      _colours_enabled = true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    QUILL_ATTRIBUTE_COLD void set_colours_enabled(bool value) { _colours_enabled = value; }
+    QUILL_ATTRIBUTE_COLD void set_colours_enabled(bool value) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /**
      * @return true if we are in terminal and have also enabled colours
      */
     QUILL_NODISCARD bool colours_enabled() const noexcept
     {
-      return _colour_output_supported && _colours_enabled;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /**
      * The colour for the given log level
@@ -106,9 +100,8 @@ public:
      */
     QUILL_NODISCARD std::string_view log_level_colour(LogLevel log_level) const noexcept
     {
-      auto const log_lvl = static_cast<uint32_t>(log_level);
-      return _log_level_colours[log_lvl];
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Formatting codes
     static constexpr std::string_view reset{"\033[0m"};
@@ -152,50 +145,14 @@ public:
     /***/
     QUILL_NODISCARD QUILL_ATTRIBUTE_COLD static bool _supports_colour_output() noexcept
     {
-#ifdef _WIN32
-      // On Windows 10 and later, ANSI colors are supported
-      return true;
-#else
-      // Get term from env
-      auto* env_p = std::getenv("TERM");
-
-      if (env_p == nullptr)
-      {
-        return false;
-      }
-
-      static constexpr char const* terms[] = {
-        "ansi",          "color",     "console",        "cygwin",         "gnome",
-        "konsole",       "kterm",     "linux",          "msys",           "putty",
-        "rxvt",          "screen",    "vt100",          "xterm",          "tmux",
-        "terminator",    "alacritty", "gnome-terminal", "xfce4-terminal", "lxterminal",
-        "mate-terminal", "uxterm",    "eterm",          "tilix",          "rxvt-unicode",
-        "kde-konsole"};
-
-      // Loop through each term and check if it's found in env_p
-      for (char const* term : terms)
-      {
-        if (std::strstr(env_p, term) != nullptr)
-        {
-          // term found
-          return true;
-        }
-      }
-
-      // none of the terms are found
-      return false;
-#endif
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /***/
     QUILL_NODISCARD QUILL_ATTRIBUTE_COLD static bool _is_terminal_output(FILE* file) noexcept
     {
-#ifdef _WIN32
-      return _isatty(_fileno(file)) != 0;
-#else
-      return ::isatty(fileno(file)) != 0;
-#endif
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 #ifdef _WIN32
     /***/
@@ -229,31 +186,8 @@ public:
     /***/
     void _configure_colour_support(FILE* file, ColourMode colour_mode) noexcept
     {
-      if (colour_mode == ColourMode::Always)
-      {
-        _colour_output_supported = true;
-      }
-      else if (colour_mode == ColourMode::Automatic)
-      {
-        _colour_output_supported = _is_terminal_output(file) && _supports_colour_output();
-      }
-      else
-      {
-        _colour_output_supported = false;
-      }
-
-#ifdef _WIN32
-      // Enable ANSI color support on Windows
-      if ((colour_mode == ColourMode::Automatic) && !_activate_ansi_support(file))
-      {
-        _colour_output_supported = false;
-      }
-      else if (colour_mode == ColourMode::Always)
-      {
-        static_cast<void>(_activate_ansi_support(file));
-      }
-#endif
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     static_assert(static_cast<size_t>(LogLevel::None) < LogLevelCount,
@@ -274,7 +208,9 @@ public:
    *
    * @param colours The Colours instance to use.
    */
-  QUILL_ATTRIBUTE_COLD void set_colours(Colours colours) { _colours = std::move(colours); }
+  QUILL_ATTRIBUTE_COLD void set_colours(Colours colours) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the colour mode for console output.
@@ -290,7 +226,9 @@ public:
    *
    * @param colour_mode The desired colour mode.
    */
-  QUILL_ATTRIBUTE_COLD void set_colour_mode(ColourMode colour_mode) { _colour_mode = colour_mode; }
+  QUILL_ATTRIBUTE_COLD void set_colour_mode(ColourMode colour_mode) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the output stream for console logging.
@@ -304,7 +242,9 @@ public:
    *
    * @param stream The output stream to use.
    */
-  QUILL_ATTRIBUTE_COLD void set_stream(std::string const& stream) { _stream = stream; }
+  QUILL_ATTRIBUTE_COLD void set_stream(std::string const& stream) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets custom pattern formatter options for this sink.
@@ -317,17 +257,23 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_override_pattern_formatter_options(std::optional<PatternFormatterOptions> const& options)
   {
-    _override_pattern_formatter_options = options;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /** Getters **/
-  QUILL_NODISCARD Colours const& colours() const noexcept { return _colours; }
-  QUILL_NODISCARD ColourMode colour_mode() const noexcept { return _colour_mode; }
-  QUILL_NODISCARD std::string const& stream() const noexcept { return _stream; }
+  QUILL_NODISCARD Colours const& colours() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD ColourMode colour_mode() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD std::string const& stream() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD std::optional<PatternFormatterOptions> const& override_pattern_formatter_options() const noexcept
   {
-    return _override_pattern_formatter_options;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   friend class ConsoleSink;
@@ -352,22 +298,8 @@ public:
                  std::move(file_event_notifier)},
       _config(config)
   {
-    if (QUILL_UNLIKELY(_config.stream() != "stdout" && _config.stream() != "stderr"))
-    {
-      QUILL_THROW(
-        QuillError{"Invalid stream name in ConsoleSink constructor, must be 'stdout' or 'stderr'"});
-    }
-
-    if (_config.colour_mode() == ConsoleSinkConfig::ColourMode::Never)
-    {
-      _config._colours.set_colours_enabled(false);
-    }
-    else
-    {
-      _config._colours._configure_colour_support(_file, _config.colour_mode());
-      _config._colours.set_colours_enabled(true);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~ConsoleSink() override = default;
 
@@ -394,59 +326,8 @@ public:
                                      std::vector<std::pair<std::string, std::string>> const* named_args,
                                      std::string_view log_message, std::string_view log_statement) override
   {
-    if (QUILL_UNLIKELY(!_file))
-    {
-      return;
-    }
-
-    if (_config.colours().colours_enabled())
-    {
-      // Apply the user callback to the original statement exactly once and determine newline
-      // placement from the transformed result.
-      std::string transformed_statement;
-      std::string_view statement = log_statement;
-      if (_file_event_notifier.before_write)
-      {
-        transformed_statement = _file_event_notifier.before_write(log_statement);
-        statement = transformed_statement;
-      }
-
-      // Reset the colour before the trailing newline, not after it. Terminals with background
-      // colour erase fill the remainder of the row with the active background colour when the
-      // newline is written, so background colours (e.g. the default Critical bold_on_red)
-      // would bleed to the end of the line
-      bool const has_trailing_newline = !statement.empty() && (statement.back() == '\n');
-
-      if (has_trailing_newline)
-      {
-        statement.remove_suffix(1);
-      }
-
-      // Write colour code
-      std::string_view const colour_code = _config.colours().log_level_colour(log_level);
-      safe_fwrite(colour_code.data(), sizeof(char), colour_code.size(), _file);
-
-      // Write the transformed record directly so before_write is not invoked a second time.
-      _write_statement(statement);
-
-      // Reset colour code
-      safe_fwrite(ConsoleSinkConfig::Colours::reset.data(), sizeof(char),
-                  ConsoleSinkConfig::Colours::reset.size(), _file);
-
-      if (has_trailing_newline)
-      {
-        safe_fwrite("\n", sizeof(char), 1, _file);
-        ++_file_size;
-      }
-    }
-    else
-    {
-      // Write record to file
-      StreamSink::write_log(log_metadata, log_timestamp, thread_id, thread_name, process_id,
-                            logger_name, log_level, log_level_description, log_level_short_code,
-                            named_args, log_message, log_statement);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   // protected in case someone wants to derive from this class and create a custom one, e.g. for json logging to stdout

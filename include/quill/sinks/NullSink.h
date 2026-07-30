@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -35,9 +37,12 @@ public:
                                      std::vector<std::pair<std::string, std::string>> const*,
                                      std::string_view, std::string_view) override
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_ATTRIBUTE_HOT void flush_sink() override {}
+  QUILL_ATTRIBUTE_HOT void flush_sink() override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 QUILL_END_EXPORT

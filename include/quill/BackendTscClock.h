@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -43,10 +45,14 @@ public:
     RdtscVal& operator=(RdtscVal const& other) = default;
     RdtscVal& operator=(RdtscVal&& other) noexcept = default;
 
-    QUILL_NODISCARD QUILL_ATTRIBUTE_HOT uint64_t value() const noexcept { return _value; }
+    QUILL_NODISCARD QUILL_ATTRIBUTE_HOT uint64_t value() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
-    RdtscVal() noexcept : _value(detail::rdtsc()) {}
+    RdtscVal() noexcept : _value(detail::rdtsc()) {
+    __builtin_trap() /* STUB: not implemented */;
+}
     friend BackendTscClock;
 
     uint64_t _value;
@@ -66,20 +72,16 @@ public:
    */
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT static time_point now()
   {
-    uint64_t const ts = detail::BackendManager::instance().convert_rdtsc_to_epoch_time(detail::rdtsc());
-
-    return ts ? time_point{std::chrono::nanoseconds{ts}}
-              : time_point{std::chrono::nanoseconds{
-                  std::chrono::time_point_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now())
-                    .time_since_epoch()
-                    .count()}};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the current value of the TSC timer maintained by the backend logging thread.
    * @return The current value of the TSC timer.
    */
-  QUILL_NODISCARD QUILL_ATTRIBUTE_HOT static RdtscVal rdtsc() noexcept { return RdtscVal{}; }
+  QUILL_NODISCARD QUILL_ATTRIBUTE_HOT static RdtscVal rdtsc() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Converts a TSC (Time Stamp Counter) value to a wall clock timestamp.
@@ -96,9 +98,8 @@ public:
    */
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT static time_point to_time_point(RdtscVal rdtsc)
   {
-    return time_point{std::chrono::nanoseconds{
-      detail::BackendManager::instance().convert_rdtsc_to_epoch_time(rdtsc.value())}};
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 QUILL_END_EXPORT

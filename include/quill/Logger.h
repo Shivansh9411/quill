@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -90,70 +92,8 @@ public:
   template <bool enable_immediate_flush, typename... Args>
   QUILL_ATTRIBUTE_HOT bool log_statement(MacroMetadata const* macro_metadata, Args&&... fmt_args)
   {
-    QUILL_ASSERT(
-      macro_metadata->event() != MacroMetadata::Event::LogWithRuntimeMetadataDeepCopy &&
-        macro_metadata->event() != MacroMetadata::Event::LogWithRuntimeMetadataShallowCopy &&
-        macro_metadata->event() != MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy,
-      "log_statement() should not be called with MacroMetadata::Event::LogWithRuntimeMetadata");
-
-    QUILL_ASSERT(_valid.load(std::memory_order_acquire),
-                 "Attempting to log with an invalidated logger");
-
-    if (_clock_source != ClockSourceType::Tsc)
-    {
-      return _log_statement_noinline<enable_immediate_flush, Args...>(
-        macro_metadata, 0, static_cast<Args&&>(fmt_args)...);
-    }
-
-    uint64_t const current_timestamp = detail::rdtsc();
-    detail::ThreadContext* const thread_context = _thread_context;
-
-    if (QUILL_UNLIKELY(thread_context == nullptr))
-    {
-      return _log_statement_noinline<enable_immediate_flush, Args...>(
-        macro_metadata, current_timestamp, static_cast<Args&&>(fmt_args)...);
-    }
-
-    queue_t& queue = thread_context->get_spsc_queue<frontend_options_t::queue_type>();
-
-    size_t total_size = s_packed_header_size +
-      detail::compute_encoded_size_and_cache_string_lengths(
-                          thread_context->get_conditional_arg_size_cache(), fmt_args...);
-
-    auto const reservation = queue.prepare_write_reserve_cached(total_size);
-
-    if (QUILL_UNLIKELY(reservation.write_buffer == nullptr))
-    {
-      return _log_statement_noinline<enable_immediate_flush, Args...>(
-        macro_metadata, current_timestamp, static_cast<Args&&>(fmt_args)...);
-    }
-
-    std::byte* write_buffer = reservation.write_buffer;
-
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    std::byte const* const write_begin = write_buffer;
-#endif
-
-    write_buffer = _encode_header(
-      write_buffer, PackedQword{current_timestamp, reinterpret_cast<uintptr_t>(macro_metadata)},
-      PackedQword{reinterpret_cast<uintptr_t>(this), reinterpret_cast<uintptr_t>(detail::decoder_ptr<Args...>)});
-
-    detail::encode(write_buffer, thread_context->get_conditional_arg_size_cache(),
-                   static_cast<decltype(fmt_args)&&>(fmt_args)...);
-
-    QUILL_ASSERT_WITH_FMT(
-      write_buffer > write_begin,
-      "write_buffer must be greater than write_begin after encoding in log_statement(): msg=\"%s\"",
-      macro_metadata->message_format());
-    QUILL_ASSERT_WITH_FMT(
-      total_size == static_cast<size_t>(write_buffer - write_begin),
-      "Encoded bytes mismatch in log_statement(): total_size=%zu, actual_encoded=%zu, msg=\"%s\"",
-      total_size, static_cast<size_t>(write_buffer - write_begin), macro_metadata->message_format());
-
-    _commit_log_statement_reservation(reservation.bounded_queue,
-                                      reservation.writer_pos + total_size, enable_immediate_flush);
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Push a compact metric sample to the spsc queue to be processed by the backend thread.
@@ -171,67 +111,8 @@ public:
    */
   QUILL_ATTRIBUTE_HOT bool publish_metric(MetricMetadata const* metric_metadata, double value)
   {
-    QUILL_ASSERT(metric_metadata != nullptr,
-                 "publish_metric() requires a valid MetricMetadata pointer");
-
-    QUILL_ASSERT(metric_metadata->event() == MacroMetadata::Event::Metric,
-                 "publish_metric() should only be called with MacroMetadata::Event::Metric");
-
-    QUILL_ASSERT(_valid.load(std::memory_order_acquire),
-                 "Attempting to log with an invalidated logger");
-
-    if (_clock_source != ClockSourceType::Tsc)
-    {
-      return _publish_metric_noinline(metric_metadata, 0, value);
-    }
-
-    uint64_t const current_timestamp = detail::rdtsc();
-    detail::ThreadContext* const thread_context = _thread_context;
-
-    if (QUILL_UNLIKELY(thread_context == nullptr))
-    {
-      return _publish_metric_noinline(metric_metadata, current_timestamp, value);
-    }
-
-    queue_t& queue = thread_context->get_spsc_queue<frontend_options_t::queue_type>();
-
-    size_t total_size = s_packed_header_size;
-
-    auto const reservation = queue.prepare_write_reserve_cached(total_size);
-
-    if (QUILL_UNLIKELY(reservation.write_buffer == nullptr))
-    {
-      return _publish_metric_noinline(metric_metadata, current_timestamp, value);
-    }
-
-    std::byte* write_buffer = reservation.write_buffer;
-
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    std::byte const* const write_begin = write_buffer;
-#endif
-
-    // Since the decoder ptr is unused in the header we can use it to store the value
-    PackedQword pq;
-    pq.lo = reinterpret_cast<uintptr_t>(this);
-    std::memcpy(&pq.hi, &value, sizeof(pq.hi));
-
-    write_buffer = _encode_header(
-      write_buffer, PackedQword{current_timestamp, reinterpret_cast<uintptr_t>(metric_metadata)}, pq);
-
-    QUILL_ASSERT_WITH_FMT(
-      write_buffer > write_begin,
-      "write_buffer must be greater than write_begin after encoding in publish_metric(): "
-      "metric_source=\"%s\"",
-      metric_metadata->source_location());
-    QUILL_ASSERT_WITH_FMT(
-      total_size == static_cast<size_t>(write_buffer - write_begin),
-      "Encoded bytes mismatch in publish_metric(): total_size=%zu, actual_encoded=%zu, "
-      "metric_source=\"%s\"",
-      total_size, static_cast<size_t>(write_buffer - write_begin), metric_metadata->source_location());
-
-    queue.finish_and_commit_write_reservation(reservation.writer_pos + total_size);
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Sets or replaces one or more MDC fields for the calling thread.
@@ -245,24 +126,8 @@ public:
   template <typename... Args>
   void set_mdc(Args&&... args)
   {
-    static_assert(sizeof...(Args) > 0, "logger->set_mdc(...) expects key, value pairs");
-    static_assert(
-      (sizeof...(Args) % 2u) == 0u,
-      "logger->set_mdc(...) expects an even number of arguments: key, value, key, value...");
-
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::MdcSet};
-
-    while (!this->template log_statement<false>(&macro_metadata, static_cast<Args&&>(args)...))
-    {
-      if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        return;
-      }
-
-      detail::sleep_for_ns(100);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Erases one or more MDC fields for the calling thread.
@@ -273,21 +138,8 @@ public:
   template <typename... Keys>
   void erase_mdc(Keys&&... keys)
   {
-    static_assert(sizeof...(Keys) > 0, "logger->erase_mdc(...) expects one or more keys");
-
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::MdcErase};
-
-    while (!this->template log_statement<false>(&macro_metadata, static_cast<Keys&&>(keys)...))
-    {
-      if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        return;
-      }
-
-      detail::sleep_for_ns(100);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Clears all MDC fields for the calling thread.
@@ -297,19 +149,8 @@ public:
    */
   void clear_mdc()
   {
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::MdcClear};
-
-    while (!this->template log_statement<false>(&macro_metadata))
-    {
-      if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        return;
-      }
-
-      detail::sleep_for_ns(100);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Push a log message with runtime metadata to the spsc queue to be logged by the backend thread.
@@ -335,99 +176,8 @@ public:
                                                           char const* tags, uint32_t line_number,
                                                           LogLevel log_level, Args&&... fmt_args)
   {
-    QUILL_ASSERT(macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataDeepCopy ||
-                   macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy ||
-                   macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataShallowCopy,
-                 "log_statement_runtime_metadata() should only be called with "
-                 "MacroMetadata::Event::LogWithRuntimeMetadata");
-
-    QUILL_ASSERT(_valid.load(std::memory_order_acquire),
-                 "Attempting to log with an invalidated logger");
-
-    uint64_t const current_timestamp =
-      (_clock_source == ClockSourceType::Tsc) ? detail::rdtsc() : _get_non_tsc_timestamp();
-
-    if (QUILL_UNLIKELY(_thread_context == nullptr))
-    {
-      _thread_context = detail::get_local_thread_context<frontend_options_t>();
-    }
-
-    detail::ThreadContext* const thread_context = _thread_context;
-    queue_t& queue = thread_context->get_spsc_queue<frontend_options_t::queue_type>();
-
-    size_t total_size{s_packed_header_size};
-
-    if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataDeepCopy)
-    {
-      total_size += detail::compute_encoded_size_and_cache_string_lengths(
-        thread_context->get_conditional_arg_size_cache(), fmt, file_path, function_name, tags,
-        line_number, log_level, fmt_args...);
-    }
-    else if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataShallowCopy)
-    {
-      total_size += detail::compute_encoded_size_and_cache_string_lengths(
-        thread_context->get_conditional_arg_size_cache(), static_cast<void const*>(fmt),
-        static_cast<void const*>(file_path), static_cast<void const*>(function_name),
-        static_cast<void const*>(tags), line_number, log_level, fmt_args...);
-    }
-    else if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy)
-    {
-      total_size += detail::compute_encoded_size_and_cache_string_lengths(
-        thread_context->get_conditional_arg_size_cache(), fmt, static_cast<void const*>(file_path),
-        static_cast<void const*>(function_name), tags, line_number, log_level, fmt_args...);
-    }
-    else
-    {
-      return false;
-    }
-
-    std::byte* write_buffer = _reserve_queue_space(queue, total_size, macro_metadata, thread_context);
-
-    if (QUILL_UNLIKELY(write_buffer == nullptr))
-    {
-      return false;
-    }
-
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    std::byte const* const write_begin = write_buffer;
-#endif
-
-    write_buffer = _encode_header(
-      write_buffer, PackedQword{current_timestamp, reinterpret_cast<uintptr_t>(macro_metadata)},
-      PackedQword{reinterpret_cast<uintptr_t>(this), reinterpret_cast<uintptr_t>(detail::decoder_ptr<Args...>)});
-
-    if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataDeepCopy)
-    {
-      detail::encode(write_buffer, thread_context->get_conditional_arg_size_cache(), fmt, file_path, function_name,
-                     tags, line_number, log_level, static_cast<decltype(fmt_args)&&>(fmt_args)...);
-    }
-    else if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataShallowCopy)
-    {
-      detail::encode(write_buffer, thread_context->get_conditional_arg_size_cache(),
-                     static_cast<void const*>(fmt), static_cast<void const*>(file_path),
-                     static_cast<void const*>(function_name), static_cast<void const*>(tags),
-                     line_number, log_level, static_cast<decltype(fmt_args)&&>(fmt_args)...);
-    }
-    else if (macro_metadata->event() == MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy)
-    {
-      detail::encode(write_buffer, thread_context->get_conditional_arg_size_cache(), fmt,
-                     static_cast<void const*>(file_path), static_cast<void const*>(function_name),
-                     tags, line_number, log_level, static_cast<decltype(fmt_args)&&>(fmt_args)...);
-    }
-
-    QUILL_ASSERT_WITH_FMT(write_buffer > write_begin,
-                          "write_buffer must be greater than write_begin after encoding in "
-                          "log_statement_runtime_metadata(): fmt=\"%s\"",
-                          fmt);
-    QUILL_ASSERT_WITH_FMT(total_size == static_cast<size_t>(write_buffer - write_begin),
-                          "Encoded bytes mismatch in log_statement_runtime_metadata(): "
-                          "total_size=%zu, actual_encoded=%zu, fmt=\"%s\"",
-                          total_size, static_cast<size_t>(write_buffer - write_begin), fmt);
-
-    _commit_log_statement(queue, total_size, enable_immediate_flush);
-
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Init a backtrace for this logger.
@@ -438,51 +188,16 @@ public:
    */
   void init_backtrace(uint32_t max_capacity, LogLevel flush_level = LogLevel::None)
   {
-    if (QUILL_UNLIKELY(max_capacity == 0))
-    {
-      QUILL_THROW(QuillError{"logger->init_backtrace(...) requires max_capacity > 0"});
-    }
-
-    // we do not care about the other fields, except MacroMetadata::Event::InitBacktrace
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "{}", nullptr, LogLevel::Critical, MacroMetadata::Event::InitBacktrace};
-
-    // we pass this message to the queue and also pass capacity as arg
-    // We do not want to drop the message if a dropping queue is used
-    while (!this->template log_statement<false>(&macro_metadata, max_capacity))
-    {
-      if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        return;
-      }
-
-      detail::sleep_for_ns(100);
-    }
-
-    // Also store the desired flush log level
-    _backtrace_flush_level.store(flush_level, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Dump any stored backtrace messages
    */
   void flush_backtrace()
   {
-    // we do not care about the other fields, except MacroMetadata::Event::Flush
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::FlushBacktrace};
-
-    // We do not want to drop the message if a dropping queue is used
-    while (!this->template log_statement<false>(&macro_metadata))
-    {
-      if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        return;
-      }
-
-      detail::sleep_for_ns(100);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Blocks the calling thread until all log messages up to the current timestamp are flushed.
@@ -503,46 +218,8 @@ public:
    */
   void flush_log(uint32_t sleep_duration_ns = 100)
   {
-    if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-    {
-      // flush_log() would wait on the backend worker to process the flush event,
-      // but we are the backend worker — surface the misuse instead of self-deadlocking.
-      QUILL_THROW(
-        QuillError{"logger->flush_log() cannot be called from the backend worker thread"});
-    }
-
-    static constexpr MacroMetadata macro_metadata{
-      "", "", "", nullptr, LogLevel::Critical, MacroMetadata::Event::Flush};
-
-    std::atomic<bool> backend_thread_flushed{false};
-    std::atomic<bool>* backend_thread_flushed_ptr = &backend_thread_flushed;
-
-    // We do not want to drop the message if a dropping queue is used
-    while (!this->log_statement<false>(&macro_metadata, reinterpret_cast<uintptr_t>(backend_thread_flushed_ptr)))
-    {
-      if (sleep_duration_ns > 0)
-      {
-        detail::sleep_for_ns(sleep_duration_ns);
-      }
-      else
-      {
-        detail::yield_thread();
-      }
-    }
-
-    // The caller thread keeps checking the flag until the backend thread flushes
-    while (!backend_thread_flushed.load())
-    {
-      if (sleep_duration_ns > 0)
-      {
-        detail::sleep_for_ns(sleep_duration_ns);
-      }
-      else
-      {
-        detail::yield_thread();
-      }
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   friend class detail::LoggerManager;
@@ -574,7 +251,8 @@ private:
                          static_cast<PatternFormatterOptions&&>(pattern_formatter_options),
                          user_clock ? ClockSourceType::User : clock_source, user_clock)
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Slow path for publish_metric. Mirrors _log_statement_noinline but uses a decoder that simply
@@ -583,53 +261,8 @@ private:
   QUILL_NODISCARD QUILL_NOINLINE bool _publish_metric_noinline(MetricMetadata const* metric_metadata,
                                                                uint64_t current_timestamp, double value)
   {
-    if (current_timestamp == 0)
-    {
-      current_timestamp = _get_non_tsc_timestamp();
-    }
-
-    if (QUILL_UNLIKELY(_thread_context == nullptr))
-    {
-      _thread_context = detail::get_local_thread_context<frontend_options_t>();
-    }
-
-    detail::ThreadContext* const thread_context = _thread_context;
-    queue_t& queue = thread_context->get_spsc_queue<frontend_options_t::queue_type>();
-
-    size_t total_size = s_packed_header_size;
-
-    std::byte* write_buffer = _reserve_queue_space(queue, total_size, metric_metadata, thread_context);
-
-    if (QUILL_UNLIKELY(write_buffer == nullptr))
-    {
-      return false;
-    }
-
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    std::byte const* const write_begin = write_buffer;
-#endif
-
-    PackedQword pq;
-    pq.lo = reinterpret_cast<uintptr_t>(this);
-    std::memcpy(&pq.hi, &value, sizeof(pq.hi));
-
-    write_buffer = _encode_header(
-      write_buffer, PackedQword{current_timestamp, reinterpret_cast<uintptr_t>(metric_metadata)}, pq);
-
-    QUILL_ASSERT_WITH_FMT(write_buffer > write_begin,
-                          "write_buffer must be greater than write_begin after encoding in "
-                          "_publish_metric_noinline(): metric_source=\"%s\"",
-                          metric_metadata->source_location());
-    QUILL_ASSERT_WITH_FMT(total_size == static_cast<size_t>(write_buffer - write_begin),
-                          "Encoded bytes mismatch in _publish_metric_noinline(): total_size=%zu, "
-                          "actual_encoded=%zu, metric_source=\"%s\"",
-                          total_size, static_cast<size_t>(write_buffer - write_begin),
-                          metric_metadata->source_location());
-
-    queue.finish_and_commit_write(total_size);
-
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Slow path for log_statement. Handles all cold conditions: non-TSC clock,
@@ -641,56 +274,8 @@ private:
   QUILL_NODISCARD QUILL_NOINLINE bool _log_statement_noinline(MacroMetadata const* macro_metadata,
                                                               uint64_t current_timestamp, Args&&... fmt_args)
   {
-    if (current_timestamp == 0)
-    {
-      current_timestamp = _get_non_tsc_timestamp();
-    }
-
-    if (QUILL_UNLIKELY(_thread_context == nullptr))
-    {
-      _thread_context = detail::get_local_thread_context<frontend_options_t>();
-    }
-
-    detail::ThreadContext* const thread_context = _thread_context;
-    queue_t& queue = thread_context->get_spsc_queue<frontend_options_t::queue_type>();
-
-    size_t total_size = s_packed_header_size +
-      detail::compute_encoded_size_and_cache_string_lengths(
-                          thread_context->get_conditional_arg_size_cache(), fmt_args...);
-
-    std::byte* write_buffer = _reserve_queue_space(queue, total_size, macro_metadata, thread_context);
-
-    if (QUILL_UNLIKELY(write_buffer == nullptr))
-    {
-      return false;
-    }
-
-#if defined(QUILL_ENABLE_ASSERTIONS) || !defined(NDEBUG)
-    std::byte const* const write_begin = write_buffer;
-#endif
-
-    write_buffer = _encode_header(
-      write_buffer, PackedQword{current_timestamp, reinterpret_cast<uintptr_t>(macro_metadata)},
-      PackedQword{reinterpret_cast<uintptr_t>(this),
-                  reinterpret_cast<uintptr_t>(detail::decoder_ptr<OriginalArgs...>)});
-
-    detail::encode(write_buffer, thread_context->get_conditional_arg_size_cache(),
-                   static_cast<decltype(fmt_args)&&>(fmt_args)...);
-
-    QUILL_ASSERT_WITH_FMT(write_buffer > write_begin,
-                          "write_buffer must be greater than write_begin after encoding in "
-                          "_log_statement_noinline(): msg=\"%s\"",
-                          macro_metadata->message_format());
-    QUILL_ASSERT_WITH_FMT(total_size == static_cast<size_t>(write_buffer - write_begin),
-                          "Encoded bytes mismatch in _log_statement_noinline(): total_size=%zu, "
-                          "actual_encoded=%zu, msg=\"%s\"",
-                          total_size, static_cast<size_t>(write_buffer - write_begin),
-                          macro_metadata->message_format());
-
-    _commit_log_statement(queue, total_size, enable_immediate_flush);
-
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Non-TSC timestamp path, kept noinline so that the compiler does not pull
@@ -698,19 +283,8 @@ private:
    */
   QUILL_NODISCARD QUILL_NOINLINE uint64_t _get_non_tsc_timestamp() const
   {
-    if (_clock_source == ClockSourceType::System)
-    {
-      return detail::get_system_time_ns();
-    }
-
-    if (_user_clock)
-    {
-      return _user_clock->now();
-    }
-
-    // not expected
-    return 0;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Reserve space in the thread's SPSC queue for a log message
@@ -724,104 +298,8 @@ private:
                                                                       MacroMetadata const* macro_metadata,
                                                                       detail::ThreadContext* thread_context)
   {
-    std::byte* write_buffer = queue.prepare_write(total_size);
-
-    if constexpr ((frontend_options_t::queue_type == QueueType::BoundedDropping) ||
-                  (frontend_options_t::queue_type == QueueType::UnboundedDropping))
-    {
-      if (QUILL_UNLIKELY(write_buffer == nullptr))
-      {
-        // Not enough space to push: bump the shared failure counter for both log and metric
-        // drops so that neither silently disappears. Metrics reuse the existing counter rather
-        // than adding a parallel one; the error-notifier message reflects the combined count.
-        // Internal control events (flush, mdc updates, backtrace control, logger removal) are
-        // not counted: their callers retry in a loop until the event is enqueued, so a failed
-        // attempt would report a phantom drop for an event that is eventually delivered
-        MacroMetadata::Event const event = macro_metadata->event();
-
-        if ((event == MacroMetadata::Event::Log) ||
-            (event == MacroMetadata::Event::LogWithRuntimeMetadataDeepCopy) ||
-            (event == MacroMetadata::Event::LogWithRuntimeMetadataHybridCopy) ||
-            (event == MacroMetadata::Event::LogWithRuntimeMetadataShallowCopy) ||
-            (event == MacroMetadata::Event::Metric))
-        {
-          thread_context->increment_failure_counter();
-        }
-      }
-    }
-    else if constexpr (frontend_options_t::queue_type == QueueType::BoundedBlocking)
-    {
-      if (QUILL_UNLIKELY(write_buffer == nullptr))
-      {
-        if (QUILL_UNLIKELY(total_size > queue.capacity()))
-        {
-          QUILL_THROW(
-            QuillError{"Logging a single message larger than the configured bounded "
-                       "queue capacity is not possible.\n"
-                       "Message size: " +
-                       std::to_string(total_size) +
-                       " bytes\n"
-                       "Configured bounded queue capacity: " +
-                       std::to_string(queue.capacity()) + " bytes"});
-        }
-
-        if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-        {
-          // The backend is the only consumer of this queue, so waiting here would self-deadlock.
-          // Do not increment the failure counter: reporting this drop through error_notifier could
-          // recursively fill the same queue.
-          return nullptr;
-        }
-
-        // Both log and metric events bump the counter; blocked events are reported as blocking
-        // occurrences, so unlike the dropping-queue branch no control-event exclusion is needed.
-        (void)macro_metadata;
-        thread_context->increment_failure_counter();
-
-        do
-        {
-          if constexpr (frontend_options_t::blocking_queue_retry_interval_ns > 0)
-          {
-            detail::sleep_for_ns(frontend_options_t::blocking_queue_retry_interval_ns);
-          }
-
-          // not enough space to push to queue, keep trying
-          write_buffer = queue.prepare_write(total_size);
-        } while (write_buffer == nullptr);
-      }
-    }
-    else if constexpr (frontend_options_t::queue_type == QueueType::UnboundedBlocking)
-    {
-      if (QUILL_UNLIKELY(write_buffer == nullptr))
-      {
-        if (QUILL_UNLIKELY(detail::LoggerBase::is_current_thread_backend_thread()))
-        {
-          // The backend is the only consumer of this queue, so waiting here would self-deadlock.
-          // Do not increment the failure counter: reporting this drop through error_notifier could
-          // recursively fill the same queue.
-          return nullptr;
-        }
-
-        // Both log and metric events bump the counter; blocked events are reported as blocking
-        // occurrences, so unlike the dropping-queue branch no control-event exclusion is needed.
-        (void)macro_metadata;
-        thread_context->increment_failure_counter();
-
-        do
-        {
-          if constexpr (frontend_options_t::blocking_queue_retry_interval_ns > 0)
-          {
-            detail::sleep_for_ns(frontend_options_t::blocking_queue_retry_interval_ns);
-          }
-
-          // not enough space to push to queue, keep trying
-          write_buffer = queue.prepare_write(total_size);
-        } while (write_buffer == nullptr);
-      }
-    }
-
-    return write_buffer;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Commit a log statement to the queue and optionally flush it.
@@ -837,10 +315,8 @@ private:
    */
   QUILL_ATTRIBUTE_HOT inline void _commit_log_statement(queue_t& queue, size_t total_size, bool enable_immediate_flush)
   {
-    queue.finish_and_commit_write(total_size);
-
-    _flush_after_log_statement_if_needed(enable_immediate_flush);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Commit a log statement using the reservation-based API.
@@ -857,10 +333,8 @@ private:
   QUILL_ATTRIBUTE_HOT inline void _commit_log_statement_reservation(detail::BoundedSPSCQueue* bounded_queue,
                                                                     size_t new_writer_pos, bool enable_immediate_flush)
   {
-    bounded_queue->finish_and_commit_write_reservation(new_writer_pos);
-
-    _flush_after_log_statement_if_needed(enable_immediate_flush);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Applies the per-logger immediate-flush policy after a log statement has been committed.
@@ -871,30 +345,8 @@ private:
    */
   QUILL_ATTRIBUTE_HOT inline void _flush_after_log_statement_if_needed(bool enable_immediate_flush)
   {
-    if (!enable_immediate_flush)
-    {
-      return;
-    }
-
-    uint32_t const threshold = _message_flush_threshold.load(std::memory_order_relaxed);
-    if (QUILL_LIKELY(threshold == 0))
-    {
-      return;
-    }
-
-    uint32_t const prev = _messages_since_last_flush.fetch_add(1, std::memory_order_relaxed);
-    if ((prev + 1) >= threshold)
-    {
-      _messages_since_last_flush.store(0, std::memory_order_relaxed);
-
-      // Skip the implicit flush on the backend thread so generic logging code reused
-      // there (e.g. backend hooks, custom sinks) does not throw via flush_log().
-      if (QUILL_LIKELY(!detail::LoggerBase::is_current_thread_backend_thread()))
-      {
-        this->flush_log();
-      }
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Encodes header information into the write buffer.
@@ -908,14 +360,8 @@ private:
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT static std::byte* _encode_header(std::byte* write_buffer, PackedQword ts_meta,
                                                                        PackedQword logger_decoder) noexcept
   {
-    std::memcpy(write_buffer, &ts_meta, sizeof(ts_meta));
-    write_buffer += sizeof(ts_meta);
-
-    std::memcpy(write_buffer, &logger_decoder, sizeof(logger_decoder));
-    write_buffer += sizeof(logger_decoder);
-
-    return write_buffer;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 using Logger = LoggerImpl<FrontendOptions>;

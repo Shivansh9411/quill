@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -43,11 +45,8 @@ public:
 
   InlinedVector() noexcept
   {
-    for (size_t i = 0; i < _capacity; ++i)
-    {
-      _storage.inline_buffer[i] = value_type{};
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~InlinedVector()
   {
@@ -68,116 +67,42 @@ public:
    */
   void reserve(size_t new_capacity)
   {
-    if (new_capacity <= _capacity)
-    {
-      return;
-    }
-
-    auto* new_data = new value_type[new_capacity];
-
-    if (_capacity == N)
-    {
-      std::memcpy(new_data, _storage.inline_buffer, _size * sizeof(value_type));
-    }
-    else
-    {
-      std::memcpy(new_data, _storage.heap_buffer, _size * sizeof(value_type));
-      delete[] _storage.heap_buffer;
-    }
-
-    _storage.heap_buffer = new_data;
-    _capacity = new_capacity;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Push back a new element
    */
   QUILL_ATTRIBUTE_HOT value_type push_back(value_type value)
   {
-    if (_size == _capacity)
-    {
-      if (QUILL_UNLIKELY(_capacity > (SIZE_MAX / 2)))
-      {
-        QUILL_THROW(QuillError{"InlinedVector capacity overflow"});
-      }
-
-      size_t const new_capacity = _capacity * 2;
-      auto* new_data = new value_type[new_capacity];
-
-      if (_capacity == N)
-      {
-        // Entering here for the first time, then we copy the inline storage
-        // Use memcpy for trivially copyable types to avoid false positive warnings with LTO
-        std::memcpy(new_data, _storage.inline_buffer, _size * sizeof(value_type));
-      }
-      else
-      {
-        // Use memcpy for trivially copyable types to avoid false positive warnings with LTO
-        std::memcpy(new_data, _storage.heap_buffer, _size * sizeof(value_type));
-        delete[] _storage.heap_buffer;
-      }
-
-      _storage.heap_buffer = new_data;
-      _capacity = new_capacity;
-    }
-
-    if (_capacity == N)
-    {
-      _storage.inline_buffer[_size] = value;
-    }
-    else
-    {
-      _storage.heap_buffer[_size] = value;
-    }
-
-    ++_size;
-
-    return value;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Access element
    */
   QUILL_ATTRIBUTE_HOT value_type operator[](size_t index) const
   {
-    if (QUILL_UNLIKELY(index >= _size))
-    {
-      QUILL_THROW(QuillError{"index out of bounds"});
-    }
-
-    if (_capacity == N)
-    {
-      return _storage.inline_buffer[index];
-    }
-    else
-    {
-      return _storage.heap_buffer[index];
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Assign value at index
    */
   QUILL_ATTRIBUTE_HOT void assign(size_t index, value_type value)
   {
-    if (QUILL_UNLIKELY(index >= _size))
-    {
-      QUILL_THROW(QuillError{"index out of bounds"});
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    if (_capacity == N)
-    {
-      _storage.inline_buffer[index] = value;
-    }
-    else
-    {
-      _storage.heap_buffer[index] = value;
-    }
-  }
-
-  QUILL_NODISCARD QUILL_ATTRIBUTE_HOT size_t size() const noexcept { return _size; }
-  QUILL_NODISCARD size_t capacity() const noexcept { return _capacity; }
-  QUILL_ATTRIBUTE_HOT void clear() noexcept { _size = 0; }
+  QUILL_NODISCARD QUILL_ATTRIBUTE_HOT size_t size() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD size_t capacity() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_ATTRIBUTE_HOT void clear() noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   union Storage

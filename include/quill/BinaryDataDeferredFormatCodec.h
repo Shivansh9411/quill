@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -50,20 +52,24 @@ public:
               : (size > (std::numeric_limits<uint32_t>::max)() ? (std::numeric_limits<uint32_t>::max)()
                                                                : static_cast<uint32_t>(size))}
   {
-    static_assert(sizeof(U) == 1, "BinaryData only accepts byte-sized element types");
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Get the raw binary data pointer
    * @return Pointer to the binary data
    */
-  QUILL_NODISCARD std::byte const* data() const noexcept { return _data; }
+  QUILL_NODISCARD std::byte const* data() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Get the size of the binary data
    * @return Size in bytes
    */
-  QUILL_NODISCARD uint32_t size() const noexcept { return _size; }
+  QUILL_NODISCARD uint32_t size() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   template <typename U>
@@ -134,40 +140,23 @@ struct BinaryDataDeferredFormatCodec
 
   static size_t compute_encoded_size(detail::SizeCacheVector&, T const& arg)
   {
-    return sizeof(uint32_t) + arg._size;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static void encode(std::byte*& buffer, detail::SizeCacheVector const&, uint32_t&, T const& arg)
   {
-    std::byte* buf_ptr = buffer;
-
-    std::memcpy(buf_ptr, &arg._size, sizeof(uint32_t));
-    buf_ptr += sizeof(uint32_t);
-
-    if (QUILL_LIKELY((arg._data && arg._size > 0)))
-    {
-      std::memcpy(buf_ptr, arg._data, arg._size);
-      buf_ptr += arg._size;
-    }
-
-    buffer = buf_ptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static T decode_arg(std::byte*& buffer)
   {
-    uint32_t size;
-    std::memcpy(&size, buffer, sizeof(uint32_t));
-    buffer += sizeof(uint32_t);
-
-    T binary_data_ref{buffer, size};
-    buffer += size;
-    return binary_data_ref;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
   {
-    args_store->push_back(decode_arg(buffer));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 QUILL_END_EXPORT

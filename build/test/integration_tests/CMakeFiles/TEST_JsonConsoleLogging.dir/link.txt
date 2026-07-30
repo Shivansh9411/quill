@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_JsonConsoleLogging.dir/JsonConsoleLoggingTest.cpp.o -o ../../build/test/TEST_JsonConsoleLogging  ../misc/libquill_test_common.a 

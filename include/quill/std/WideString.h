@@ -69,46 +69,13 @@ struct Codec<T,
 
   static void encode(std::byte*& buffer, detail::SizeCacheVector const& conditional_arg_size_cache,
                      uint32_t& conditional_arg_size_cache_index, T const& arg) noexcept
-  {
-    // The wide string size in bytes
-    uint32_t const len = conditional_arg_size_cache[conditional_arg_size_cache_index++];
-    std::memcpy(buffer, &len, sizeof(len));
-    buffer += sizeof(len);
-
-    if (len != 0)
-    {
-      // copy the string, no need to zero terminate it as we got the length and e.g a wstring_view
-      // might not always be zero terminated
-      size_t const size_in_bytes = len * sizeof(wchar_t);
-
-      if constexpr (std::disjunction_v<std::is_same<T, wchar_t*>, std::is_same<T, wchar_t const*>>)
-      {
-        std::memcpy(buffer, arg, size_in_bytes);
-      }
-      else
-      {
-        std::memcpy(buffer, arg.data(), size_in_bytes);
-      }
-
-      buffer += size_in_bytes;
-    }
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static std::wstring_view decode_arg(std::byte*& buffer)
-  {
-    uint32_t len;
-    std::memcpy(&len, buffer, sizeof(len));
-    buffer += sizeof(len);
-    auto arg = std::wstring_view{reinterpret_cast<wchar_t const*>(buffer), len};
-    buffer += len * sizeof(wchar_t);
-    return arg;
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    std::wstring_view const arg = decode_arg(buffer);
-    args_store->push_back(detail::utf8_encode(reinterpret_cast<std::byte const*>(arg.data()), arg.size()));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

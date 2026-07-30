@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_ArithmeticTypesLogging.dir/ArithmeticTypesLoggingTest.cpp.o -o ../../build/test/TEST_ArithmeticTypesLogging  ../misc/libquill_test_common.a 

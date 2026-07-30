@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -39,12 +41,7 @@ namespace detail
 // arm64
 QUILL_NODISCARD QUILL_ATTRIBUTE_HOT inline uint64_t rdtsc() noexcept
 {
-  // System timer of ARMv8 runs at a different frequency than the CPU's.
-  // The frequency is fixed, typically in the range 1-50MHz.  It can be
-  // read at CNTFRQ special register.  We assume the OS has set up the virtual timer properly.
-  int64_t virtual_timer_value;
-  __asm__ volatile("mrs %0, cntvct_el0" : "=r"(virtual_timer_value));
-  return static_cast<uint64_t>(virtual_timer_value);
+    __builtin_trap() /* STUB: not implemented */;
 }
 #elif (defined(__ARM_ARCH) && !defined(_MSC_VER))
 QUILL_NODISCARD QUILL_ATTRIBUTE_HOT inline uint64_t rdtsc() noexcept

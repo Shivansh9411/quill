@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_UserDefinedTypeDeferredFormatCopyMove.dir/UserDefinedTypeDeferredFormatCopyMoveTest.cpp.o -o ../../build/test/TEST_UserDefinedTypeDeferredFormatCopyMove  ../misc/libquill_test_common.a 

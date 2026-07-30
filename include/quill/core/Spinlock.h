@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -29,20 +31,14 @@ public:
   /***/
   QUILL_ATTRIBUTE_HOT void lock() noexcept
   {
-    do
-    {
-      while (_flag.load(std::memory_order_relaxed) == State::Locked)
-      {
-        // keep trying
-      }
-    } while (_flag.exchange(State::Locked, std::memory_order_acquire) == State::Locked);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_ATTRIBUTE_HOT void unlock() noexcept
   {
-    _flag.store(State::Free, std::memory_order_release);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   enum class State : uint8_t
@@ -58,7 +54,9 @@ private:
 class LockGuard
 {
 public:
-  explicit LockGuard(Spinlock& s) : _spinlock(s) { _spinlock.lock(); }
+  explicit LockGuard(Spinlock& s) : _spinlock(s) {
+    __builtin_trap() /* STUB: not implemented */;
+}
   ~LockGuard() { _spinlock.unlock(); }
 
   /**

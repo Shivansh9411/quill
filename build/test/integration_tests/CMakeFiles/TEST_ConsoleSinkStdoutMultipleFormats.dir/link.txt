@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_ConsoleSinkStdoutMultipleFormats.dir/ConsoleSinkStdoutMultipleFormatsTest.cpp.o -o ../../build/test/TEST_ConsoleSinkStdoutMultipleFormats  ../misc/libquill_test_common.a 

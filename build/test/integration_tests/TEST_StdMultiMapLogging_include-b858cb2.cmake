@@ -1,0 +1,5 @@
+if(EXISTS "/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_StdMultiMapLogging_tests-b858cb2.cmake")
+  include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/integration_tests/TEST_StdMultiMapLogging_tests-b858cb2.cmake")
+else()
+  add_test(TEST_StdMultiMapLogging_NOT_BUILT-b858cb2 TEST_StdMultiMapLogging_NOT_BUILT-b858cb2)
+endif()

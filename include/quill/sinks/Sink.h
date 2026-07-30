@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -54,7 +56,8 @@ public:
   explicit Sink(std::optional<PatternFormatterOptions> override_pattern_formatter_options = std::nullopt)
     : _override_pattern_formatter_options(std::move(override_pattern_formatter_options))
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Destructor
@@ -71,8 +74,8 @@ public:
    */
   void set_log_level_filter(LogLevel log_level)
   {
-    _log_level.store(log_level, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Returns the current log level filter set on the sink.
@@ -81,8 +84,8 @@ public:
    */
   QUILL_NODISCARD LogLevel get_log_level_filter() const noexcept
   {
-    return _log_level.load(std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Adds a new filter to the sink.
@@ -91,32 +94,8 @@ public:
    */
   void add_filter(std::unique_ptr<Filter> filter)
   {
-    if (QUILL_UNLIKELY(!filter))
-    {
-      QUILL_THROW(QuillError{"Filter pointer is nullptr"});
-    }
-
-    // Call the user-overridable name accessor before taking the lock.
-    std::string filter_name = filter->get_filter_name();
-
-    // Lock and add this filter to our global collection
-    detail::LockGuard const lock{_global_filters_lock};
-
-    // Check if the same filter already exists
-    auto const search_filter_it = std::find_if(_global_filters.cbegin(), _global_filters.cend(),
-                                               [&filter_name](RegisteredFilter const& elem_filter)
-                                               { return elem_filter.filter_name == filter_name; });
-
-    if (QUILL_UNLIKELY(search_filter_it != _global_filters.cend()))
-    {
-      QUILL_THROW(QuillError{"Filter with the same name already exists"});
-    }
-
-    _global_filters.emplace_back(std::move(filter_name), std::move(filter));
-
-    // Indicate a new filter was added - here relaxed is okay as the spinlock will do acq-rel on destruction
-    _new_filter.store(true, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   /**
@@ -155,7 +134,8 @@ protected:
                                                 std::string const& /* process_id */,
                                                 std::string_view /* logger_name */, double /* value */)
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Flushes the sink, synchronizing the associated sink with its controlled output sequence.
@@ -167,8 +147,8 @@ protected:
    */
   QUILL_ATTRIBUTE_HOT virtual void flush_sink(QUILL_MAYBE_UNUSED SinkFlushReason flush_reason)
   {
-    flush_sink();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Executes periodic tasks by the backend thread, providing an opportunity for the user
@@ -177,7 +157,9 @@ protected:
    * @note It is recommended to avoid heavy operations within this function as it may affect performance of the backend thread.
    * @note In exception-enabled builds, exceptions are forwarded to the configured backend error notifier.
    */
-  QUILL_ATTRIBUTE_HOT virtual void run_periodic_tasks() {}
+  QUILL_ATTRIBUTE_HOT virtual void run_periodic_tasks() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Applies all registered filters to the log record.
@@ -197,40 +179,8 @@ protected:
                                          std::string_view logger_name, LogLevel log_level,
                                          std::string_view log_message, std::string_view log_statement)
   {
-    if (log_level < _log_level.load(std::memory_order_relaxed))
-    {
-      return false;
-    }
-
-    // Update our local collection of the filters
-    if (QUILL_UNLIKELY(_new_filter.exchange(false, std::memory_order_relaxed)))
-    {
-      // if there is a new filter we have to update
-      _local_filters.clear();
-
-      detail::LockGuard const lock{_global_filters_lock};
-
-      for (auto const& filter : _global_filters)
-      {
-        _local_filters.push_back(filter.filter.get());
-      }
-    }
-
-    if (_local_filters.empty())
-    {
-      return true;
-    }
-    else
-    {
-      return std::all_of(_local_filters.begin(), _local_filters.end(),
-                         [log_metadata, log_timestamp, thread_id, thread_name, logger_name,
-                          log_level, log_message, log_statement](Filter* filter_elem)
-                         {
-                           return filter_elem->filter(log_metadata, log_timestamp, thread_id, thread_name,
-                                                      logger_name, log_level, log_message, log_statement);
-                         });
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   friend class detail::BackendWorker;
@@ -240,7 +190,8 @@ private:
     RegisteredFilter(std::string filter_name_arg, std::unique_ptr<Filter> filter_arg)
       : filter_name(std::move(filter_name_arg)), filter(std::move(filter_arg))
     {
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     std::string filter_name;
     std::unique_ptr<Filter> filter;

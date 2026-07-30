@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -42,27 +44,7 @@ namespace detail
  */
 QUILL_ATTRIBUTE_HOT inline void sleep_for_ns(uint64_t ns) noexcept
 {
-  if (ns == 0)
-  {
-    return;
-  }
-
-#if defined(_WIN32)
-  // ceil(ns / 1'000'000) and clamp to ULONG_MAX
-  uint64_t ms = (ns + 999'999ull) / 1'000'000ull;
-  if (ms > 0xFFFFFFFFull)
-  {
-    ms = 0xFFFFFFFFull;
-  }
-  ::Sleep(static_cast<unsigned long>(ms));
-#else
-  struct timespec ts;
-  ts.tv_sec = static_cast<time_t>(ns / 1'000'000'000ull);
-  ts.tv_nsec = static_cast<long>(ns % 1'000'000'000ull);
-  while (::nanosleep(&ts, &ts) == -1 && errno == EINTR)
-  {
-  }
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /**
@@ -70,11 +52,7 @@ QUILL_ATTRIBUTE_HOT inline void sleep_for_ns(uint64_t ns) noexcept
  */
 QUILL_ATTRIBUTE_HOT inline void yield_thread() noexcept
 {
-#if defined(_WIN32)
-  ::SwitchToThread();
-#else
-  ::sched_yield();
-#endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

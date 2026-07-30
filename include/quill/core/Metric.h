@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -19,7 +21,9 @@ QUILL_BEGIN_EXPORT
 struct MetricLabel
 {
   MetricLabel() = default;
-  MetricLabel(std::string k, std::string v) : key(std::move(k)), value(std::move(v)) {}
+  MetricLabel(std::string k, std::string v) : key(std::move(k)), value(std::move(v)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string key;
   std::string value;
@@ -41,13 +45,20 @@ public:
       _metric_name(std::move(metric_name)),
       _labels(std::move(labels))
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD std::string const& metric_key() const noexcept { return _metric_key; }
+  QUILL_NODISCARD std::string const& metric_key() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD std::string const& metric_name() const noexcept { return _metric_name; }
+  QUILL_NODISCARD std::string const& metric_name() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD std::vector<MetricLabel> const& labels() const noexcept { return _labels; }
+  QUILL_NODISCARD std::vector<MetricLabel> const& labels() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _metric_key;

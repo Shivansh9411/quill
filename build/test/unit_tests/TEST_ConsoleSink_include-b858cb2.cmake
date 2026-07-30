@@ -1,0 +1,5 @@
+if(EXISTS "/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ConsoleSink_tests-b858cb2.cmake")
+  include("/home/ec2-user/shivansh/kaiju-harness/repos_staging/quill/build/test/unit_tests/TEST_ConsoleSink_tests-b858cb2.cmake")
+else()
+  add_test(TEST_ConsoleSink_NOT_BUILT-b858cb2 TEST_ConsoleSink_NOT_BUILT-b858cb2)
+endif()

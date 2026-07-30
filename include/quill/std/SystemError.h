@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -33,11 +35,18 @@ public:
   DecodedErrorCode(int value, std::string category_name, std::string message)
     : _value(value), _category_name(std::move(category_name)), _message(std::move(message))
   {
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  QUILL_NODISCARD int value() const noexcept { return _value; }
-  QUILL_NODISCARD std::string const& category_name() const noexcept { return _category_name; }
-  QUILL_NODISCARD std::string const& message() const noexcept { return _message; }
+  QUILL_NODISCARD int value() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD std::string const& category_name() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD std::string const& message() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   int _value;
@@ -47,23 +56,12 @@ private:
 
 inline bool operator==(DecodedErrorCode const& lhs, DecodedErrorCode const& rhs) noexcept
 {
-  return (lhs.value() == rhs.value()) && (lhs.category_name() == rhs.category_name()) &&
-    (lhs.message() == rhs.message());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool operator<(DecodedErrorCode const& lhs, DecodedErrorCode const& rhs) noexcept
 {
-  if (lhs.category_name() != rhs.category_name())
-  {
-    return lhs.category_name() < rhs.category_name();
-  }
-
-  if (lhs.value() != rhs.value())
-  {
-    return lhs.value() < rhs.value();
-  }
-
-  return lhs.message() < rhs.message();
+    __builtin_trap() /* STUB: not implemented */;
 }
 } // namespace detail
 

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -58,16 +60,8 @@ public:
    */
   StopWatch()
   {
-    if constexpr (ClockType == ClockSourceType::Tsc)
-    {
-      _ns_per_tick = RdtscClock::RdtscTicks::instance().ns_per_tick();
-      _start_tp = rdtsc();
-    }
-    else
-    {
-      _start_tp = detail::get_steady_time_ns();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the elapsed time since construction.
@@ -75,8 +69,8 @@ public:
    */
   [[nodiscard]] std::chrono::duration<double> elapsed() const
   {
-    return elapsed_as<std::chrono::duration<double>>();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the elapsed time since construction as the specified duration type.
@@ -85,31 +79,16 @@ public:
   template <typename T>
   [[nodiscard]] T elapsed_as() const
   {
-    if constexpr (ClockType == ClockSourceType::Tsc)
-    {
-      return std::chrono::duration_cast<T>(std::chrono::nanoseconds{
-        static_cast<uint64_t>(static_cast<double>(rdtsc() - _start_tp) * _ns_per_tick)});
-    }
-    else
-    {
-      return std::chrono::duration_cast<T>(std::chrono::nanoseconds{detail::get_steady_time_ns() - _start_tp});
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Resets the stopwatch, starting the measurement from the current time.
    */
   void reset()
   {
-    if constexpr (ClockType == ClockSourceType::Tsc)
-    {
-      _start_tp = rdtsc();
-    }
-    else
-    {
-      _start_tp = detail::get_steady_time_ns();
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   double _ns_per_tick{0};

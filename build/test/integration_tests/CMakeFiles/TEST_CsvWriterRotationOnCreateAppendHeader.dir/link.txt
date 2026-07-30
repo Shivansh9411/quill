@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_CsvWriterRotationOnCreateAppendHeader.dir/CsvWriterRotationOnCreateAppendHeaderTest.cpp.o -o ../../build/test/TEST_CsvWriterRotationOnCreateAppendHeader  ../misc/libquill_test_common.a 

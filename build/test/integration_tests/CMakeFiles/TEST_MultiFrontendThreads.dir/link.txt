@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_MultiFrontendThreads.dir/MultiFrontendThreadsTest.cpp.o -o ../../build/test/TEST_MultiFrontendThreads  ../misc/libquill_test_common.a 

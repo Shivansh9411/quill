@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -48,16 +50,8 @@ public:
       _clock_source(clock_source),
       _pattern_formatter_options(static_cast<PatternFormatterOptions&&>(pattern_formatter_options))
   {
-    for (auto const& sink : sinks)
-    {
-      if (QUILL_UNLIKELY(!sink))
-      {
-        QUILL_THROW(QuillError{"sink pointer is nullptr in LoggerBase constructor"});
-      }
-    }
-
-    this->_sinks = static_cast<std::vector<std::shared_ptr<Sink>>&&>(sinks);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   LoggerBase(LoggerBase const&) = delete;
@@ -70,19 +64,25 @@ public:
    * Returns the name of the logger.
    * @return A constant reference to the logger's name.
    */
-  QUILL_NODISCARD std::string const& get_logger_name() const noexcept { return _logger_name; }
+  QUILL_NODISCARD std::string const& get_logger_name() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the user-defined clock source.
    * @return A pointer to the constant UserClockSource object.
    */
-  QUILL_NODISCARD UserClockSource* get_user_clock_source() const noexcept { return _user_clock; }
+  QUILL_NODISCARD UserClockSource* get_user_clock_source() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the type of clock source being used.
    * @return The ClockSourceType enum value representing the current clock source.
    */
-  QUILL_NODISCARD ClockSourceType get_clock_source_type() const noexcept { return _clock_source; }
+  QUILL_NODISCARD ClockSourceType get_clock_source_type() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns the pattern formatter options.
@@ -90,8 +90,8 @@ public:
    */
   QUILL_NODISCARD PatternFormatterOptions const& get_pattern_formatter_options() const noexcept
   {
-    return _pattern_formatter_options;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Returns a const reference to the sinks vector.
@@ -100,13 +100,15 @@ public:
    */
   QUILL_NODISCARD std::vector<std::shared_ptr<Sink>> const& get_sinks() const noexcept
   {
-    return _sinks;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * This function sets the logger's validity flag to false, indicating that the logger is no longer valid.
    */
-  void mark_invalid() { _valid.store(false, std::memory_order_release); }
+  void mark_invalid() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Checks if the logger is valid.
@@ -114,24 +116,16 @@ public:
    */
   QUILL_NODISCARD bool is_valid_logger() const noexcept
   {
-    return _valid.load(std::memory_order_acquire);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @return The log level of the logger
    */
   QUILL_NODISCARD LogLevel get_log_level() const noexcept
   {
-    auto const* self = this;
-
-#if defined(__GNUC__) && !defined(__clang__)
-    // GCC warns about potential null pointer access when logger might be
-    // uninitialized during LTO analysis
-    asm volatile("" : "+r"(self) : : "memory");
-#endif
-
-    return self->_log_level.load(std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Set the log level of the logger
@@ -139,13 +133,8 @@ public:
    */
   void set_log_level(LogLevel new_log_level)
   {
-    if (QUILL_UNLIKELY(new_log_level == LogLevel::Backtrace))
-    {
-      QUILL_THROW(QuillError{"LogLevel::Backtrace is only used internally. Please don't use it."});
-    }
-
-    _log_level.store(new_log_level, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Sets the flush interval for logging based on message count.
@@ -165,8 +154,8 @@ public:
    */
   void set_immediate_flush(uint32_t flush_every_n_messages = 1)
   {
-    _message_flush_threshold.store(flush_every_n_messages, std::memory_order_relaxed);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Checks if the given log_statement_level can be logged by this logger
@@ -175,8 +164,8 @@ public:
   template <LogLevel log_statement_level>
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool should_log_statement() const noexcept
   {
-    return log_statement_level >= get_log_level();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Checks if the given log_statement_level can be logged by this logger
@@ -185,14 +174,14 @@ public:
    */
   QUILL_NODISCARD QUILL_ATTRIBUTE_HOT bool should_log_statement(LogLevel log_statement_level) const noexcept
   {
-    return log_statement_level >= get_log_level();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /***/
   QUILL_NODISCARD static bool is_current_thread_backend_thread() noexcept
   {
-    return _is_backend_thread;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   friend class BackendWorker;
@@ -201,8 +190,8 @@ protected:
   /***/
   static void set_current_thread_is_backend_thread(bool value) noexcept
   {
-    _is_backend_thread = value;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static inline QUILL_THREAD_LOCAL ThreadContext* _thread_context = nullptr; /* Set and accessed by the frontend */
   static inline QUILL_THREAD_LOCAL bool _is_backend_thread{false}; /* Set and read by the current thread */

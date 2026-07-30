@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_CsvWritingCustomFrontend.dir/CsvWritingCustomFrontendTest.cpp.o -o ../../build/test/TEST_CsvWritingCustomFrontend  ../misc/libquill_test_common.a 

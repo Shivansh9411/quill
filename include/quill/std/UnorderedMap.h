@@ -217,9 +217,7 @@ struct Codec<UnorderedMapType<Key, T, Hash, KeyEqual, Allocator>,
   }
 
   static void decode_and_store_arg(std::byte*& buffer, DynamicFormatArgStore* args_store)
-  {
-    args_store->push_back(decode_arg(buffer));
-  }
+  { __builtin_trap() /* STUB: not implemented */; }
 };
 
 QUILL_END_EXPORT

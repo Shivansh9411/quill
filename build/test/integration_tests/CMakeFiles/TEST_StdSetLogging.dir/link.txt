@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/TEST_StdSetLogging.dir/StdSetLoggingTest.cpp.o -o ../../build/test/TEST_StdSetLogging  ../misc/libquill_test_common.a 

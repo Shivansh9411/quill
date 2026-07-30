@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /**
  * @page copyright
  * Copyright(c) 2020-present, Odysseas Georgoudis & quill contributors.
@@ -84,29 +86,8 @@ public:
   QUILL_ATTRIBUTE_COLD void set_filename_append_option(
     FilenameAppendOption value, std::string_view append_filename_format_pattern = std::string_view{})
   {
-    _filename_append_option = value;
-
-    if (_filename_append_option == FilenameAppendOption::StartCustomTimestampFormat)
-    {
-      if (append_filename_format_pattern.empty())
-      {
-        QUILL_THROW(
-          QuillError{"The 'StartCustomTimestampFormat' option was specified, but no format pattern "
-                     "was provided. "
-                     "Please set a valid strftime format pattern"});
-      }
-
-      _append_filename_format_pattern = append_filename_format_pattern;
-    }
-    else if (_filename_append_option == FilenameAppendOption::StartDateTime)
-    {
-      _append_filename_format_pattern = "_%Y%m%d_%H%M%S";
-    }
-    else if (_filename_append_option == FilenameAppendOption::StartDate)
-    {
-      _append_filename_format_pattern = "_%Y%m%d";
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the timezone to use for time-based operations e.g. when appending the date to the
@@ -115,7 +96,9 @@ public:
    * The default value is 'LocalTime'
    * @param time_zone The timezone to use for time-based operations.
    */
-  QUILL_ATTRIBUTE_COLD void set_timezone(Timezone time_zone) { _time_zone = time_zone; }
+  QUILL_ATTRIBUTE_COLD void set_timezone(Timezone time_zone) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets whether fsync should be performed when flushing.
@@ -126,19 +109,25 @@ public:
    *
    * @param value True to perform fsync, false otherwise.
    */
-  QUILL_ATTRIBUTE_COLD void set_fsync_enabled(bool value) { _fsync_enabled = value; }
+  QUILL_ATTRIBUTE_COLD void set_fsync_enabled(bool value) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the open mode for the file.
    * @param open_mode open mode for the file.
    */
-  QUILL_ATTRIBUTE_COLD void set_open_mode(char open_mode) { _open_mode = open_mode; }
+  QUILL_ATTRIBUTE_COLD void set_open_mode(char open_mode) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the open mode for the file.
    * @param open_mode open mode for the file.
    */
-  QUILL_ATTRIBUTE_COLD void set_open_mode(std::string_view open_mode) { _open_mode = open_mode; }
+  QUILL_ATTRIBUTE_COLD void set_open_mode(std::string_view open_mode) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets the user-defined buffer size for fwrite operations.
@@ -153,8 +142,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_write_buffer_size(size_t value)
   {
-    _write_buffer_size = (value == 0) ? 0 : ((value < 4096) ? 4096 : value);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * Sets the minimum interval between `fsync` calls. This specifies the minimum time between
@@ -177,13 +166,8 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_minimum_fsync_interval(std::chrono::milliseconds value)
   {
-    if (value.count() < 0)
-    {
-      QUILL_THROW(QuillError{"minimum_fsync_interval must not be negative"});
-    }
-
-    _minimum_fsync_interval = value;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /**
    * @brief Sets custom pattern formatter options for this sink.
@@ -196,30 +180,38 @@ public:
    */
   QUILL_ATTRIBUTE_COLD void set_override_pattern_formatter_options(std::optional<PatternFormatterOptions> const& options)
   {
-    _override_pattern_formatter_options = options;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   /** Getters **/
-  QUILL_NODISCARD bool fsync_enabled() const noexcept { return _fsync_enabled; }
-  QUILL_NODISCARD Timezone timezone() const noexcept { return _time_zone; }
+  QUILL_NODISCARD bool fsync_enabled() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD Timezone timezone() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD FilenameAppendOption filename_append_option() const noexcept
   {
-    return _filename_append_option;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD std::string const& append_filename_format_pattern() const noexcept
   {
-    return _append_filename_format_pattern;
-  }
-  QUILL_NODISCARD std::string const& open_mode() const noexcept { return _open_mode; }
-  QUILL_NODISCARD size_t write_buffer_size() const noexcept { return _write_buffer_size; }
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD std::string const& open_mode() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  QUILL_NODISCARD size_t write_buffer_size() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD std::chrono::milliseconds minimum_fsync_interval() const noexcept
   {
-    return _minimum_fsync_interval;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   QUILL_NODISCARD std::optional<PatternFormatterOptions> const& override_pattern_formatter_options() const noexcept
   {
-    return _override_pattern_formatter_options;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   std::string _open_mode{'a'};
@@ -663,46 +655,15 @@ public:
                  nullptr, config.override_pattern_formatter_options(), std::move(file_event_notifier)),
       _config(config)
   {
-    if (!_config.fsync_enabled() && (_config.minimum_fsync_interval().count() != 0))
-    {
-      QUILL_THROW(
-        QuillError{"Cannot set a non-zero minimum fsync interval when fsync is disabled."});
-    }
-
-    if (do_fopen)
-    {
-      open_file(_filename, _config.open_mode());
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~FileSink() override { _close_file_noexcept(); }
 
   QUILL_ATTRIBUTE_HOT void flush_sink() override
   {
-    if (!_write_occurred || !_file)
-    {
-      return;
-    }
-
-    StreamSink::flush_sink();
-
-    if (_config.fsync_enabled())
-    {
-      fsync_file();
-    }
-
-    std::error_code ec;
-    if (!fs::exists(_filename, ec))
-    {
-      close_file();
-      open_file(_filename, _config.open_mode());
-
-      // Resync _file_size with the reopened file; RotatingSink relies on it for size-based rotation
-      ec.clear();
-      auto const reopened_file_size = fs::file_size(_filename, ec);
-      _file_size = ec ? 0 : static_cast<size_t>(reopened_file_size);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   struct OpenedFileGuard
@@ -717,10 +678,8 @@ private:
 
     QUILL_NODISCARD FILE* release() noexcept
     {
-      FILE* const released_file = file;
-      file = nullptr;
-      return released_file;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     FILE* file{nullptr};
   };
@@ -729,214 +688,45 @@ protected:
   QUILL_NODISCARD static std::string format_datetime_string(uint64_t timestamp_ns, Timezone time_zone,
                                                             std::string const& append_format_pattern)
   {
-    auto const time_now = static_cast<time_t>(timestamp_ns / 1000000000);
-    tm now_tm;
-
-    if (time_zone == Timezone::GmtTime)
-    {
-      detail::gmtime_rs(&time_now, &now_tm);
-    }
-    else
-    {
-      detail::localtime_rs(&time_now, &now_tm);
-    }
-
-    static constexpr size_t buffer_size{128};
-    static constexpr size_t max_buffer_size{64 * 1024};
-    std::vector<char> buffer(buffer_size);
-
-    while (true)
-    {
-      size_t const len = std::strftime(buffer.data(), buffer.size(), append_format_pattern.data(), &now_tm);
-      if (len != 0)
-      {
-        return std::string{buffer.data(), len};
-      }
-
-      if (buffer.size() >= max_buffer_size)
-      {
-        QUILL_THROW(
-          QuillError{"strftime failed to format filename timestamp. The filename "
-                     "timestamp pattern may contain an unsupported format specifier."});
-      }
-
-      buffer.resize(buffer.size() * 2);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD static std::pair<std::string, std::string> extract_stem_and_extension(fs::path const& filename)
   {
-    return std::make_pair((filename.parent_path() / filename.stem()).string(), filename.extension().string());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   QUILL_NODISCARD static fs::path append_datetime_to_filename(fs::path const& filename,
                                                               std::string const& append_filename_format_pattern,
                                                               Timezone time_zone,
                                                               std::chrono::system_clock::time_point timestamp)
   {
-    auto const [stem, ext] = extract_stem_and_extension(filename);
-
-    uint64_t const timestamp_ns = static_cast<uint64_t>(
-      std::chrono::duration_cast<std::chrono::nanoseconds>(timestamp.time_since_epoch()).count());
-
-    return stem + format_datetime_string(timestamp_ns, time_zone, append_filename_format_pattern) + ext;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void open_file(fs::path const& filename, std::string const& mode)
   {
-    if (_file_event_notifier.before_open)
-    {
-      _file_event_notifier.before_open(filename);
-    }
-
-    constexpr int max_retries = 3;
-    constexpr int retry_delay_ms = 200;
-    std::unique_ptr<char[]> write_buffer;
-    OpenedFileGuard opened_file_guard;
-
-    for (int attempt = 0; attempt < max_retries; ++attempt)
-    {
-      int flags = O_CREAT | O_WRONLY | O_CLOEXEC;
-      flags |= (!mode.empty() && mode[0] == 'w') ? O_TRUNC : O_APPEND;
-
-      // Retry on EINTR — a signal delivered during open() causes it to fail transiently.
-      int fd{-1};
-      do
-      {
-        fd = ::open(filename.string().data(), flags, 0644);
-      } while (fd == -1 && errno == EINTR);
-
-      if (fd != -1)
-      {
-        opened_file_guard.file = ::fdopen(fd, mode.data());
-        if (!opened_file_guard.file)
-        {
-          ::close(fd);
-        }
-      }
-
-      if (opened_file_guard.file)
-      {
-        break;
-      }
-
-      if (attempt < max_retries - 1)
-      {
-        detail::sleep_for_ns(static_cast<uint64_t>(retry_delay_ms) * 1'000'000ull);
-      }
-    }
-
-    if (!opened_file_guard.file)
-    {
-      QUILL_THROW(QuillError{std::string{"fopen failed after "} + std::to_string(max_retries) +
-                             " attempts, path: " + filename.string() + " mode: " + mode +
-                             " errno: " + std::to_string(errno) + " error: " + std::strerror(errno)});
-    }
-
-    if (_config.write_buffer_size() != 0)
-    {
-      write_buffer = std::make_unique<char[]>(_config.write_buffer_size());
-
-      if (setvbuf(opened_file_guard.file, write_buffer.get(), _IOFBF, _config.write_buffer_size()) != 0)
-      {
-        QUILL_THROW(QuillError{std::string{"setvbuf failed error: "} + std::strerror(errno)});
-      }
-    }
-
-    if (_file_event_notifier.after_open)
-    {
-      _file_event_notifier.after_open(filename, opened_file_guard.file);
-    }
-
-    _file = opened_file_guard.release();
-    _write_buffer = std::move(write_buffer);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void close_file()
   {
-    if (!_file)
-    {
-      return;
-    }
-
-    if (_file_event_notifier.before_close)
-    {
-      QUILL_TRY { _file_event_notifier.before_close(_filename, _file); }
-  #if !defined(QUILL_NO_EXCEPTIONS)
-      QUILL_CATCH_ALL()
-      {
-        FILE* file = _file;
-        _file = nullptr;
-        std::fclose(file);
-        throw;
-      }
-  #endif
-    }
-
-    FILE* file = _file;
-    _file = nullptr;
-
-    if (std::fclose(file) != 0)
-    {
-      int const saved_errno = errno;
-      QUILL_THROW(QuillError{std::string{"fclose failed errno: "} + std::to_string(saved_errno) +
-                             " error: " + std::strerror(saved_errno)});
-    }
-
-    if (_file_event_notifier.after_close)
-    {
-      _file_event_notifier.after_close(_filename);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void _close_file_noexcept() noexcept
   {
-    QUILL_TRY { close_file(); }
-  #if !defined(QUILL_NO_EXCEPTIONS)
-    QUILL_CATCH_ALL() {}
-  #endif
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void fsync_file(bool force_fsync = false)
   {
-    if (!_file)
-    {
-      return;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    std::chrono::steady_clock::time_point fsync_timestamp{};
-
-    if (!force_fsync)
-    {
-      fsync_timestamp = std::chrono::steady_clock::now();
-      if ((fsync_timestamp - _last_fsync_timestamp) < _config.minimum_fsync_interval())
-      {
-        return;
-      }
-    }
-
-    // Retry on EINTR — a signal delivered during fsync() causes it to fail transiently.
-    int ret{0};
-    do
-    {
-      ret = ::fsync(fileno(_file));
-    } while (ret != 0 && errno == EINTR);
-
-    if (QUILL_UNLIKELY(ret != 0))
-    {
-      int const saved_errno = errno;
-      _write_occurred = true;
-      QUILL_THROW(QuillError{std::string{"fsync failed errno: "} + std::to_string(saved_errno) +
-                             " error: " + std::strerror(saved_errno)});
-    }
-
-    if (!force_fsync)
-    {
-      _last_fsync_timestamp = fsync_timestamp;
-    }
-  }
-
-  QUILL_NODISCARD bool is_open() const noexcept { return _file != nullptr; }
+  QUILL_NODISCARD bool is_open() const noexcept {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
   QUILL_NODISCARD static fs::path _get_updated_filename_with_appended_datetime(
@@ -944,20 +734,8 @@ private:
     std::string const& append_filename_format_pattern, Timezone time_zone,
     std::chrono::system_clock::time_point timestamp)
   {
-    if ((append_to_filename_option == FilenameAppendOption::None) || (filename == "/dev/null"))
-    {
-      return filename;
-    }
-
-    if ((append_to_filename_option == FilenameAppendOption::StartCustomTimestampFormat) ||
-        (append_to_filename_option == FilenameAppendOption::StartDate) ||
-        (append_to_filename_option == FilenameAppendOption::StartDateTime))
-    {
-      return append_datetime_to_filename(filename, append_filename_format_pattern, time_zone, timestamp);
-    }
-
-    QUILL_THROW(QuillError{"Unexpected FilenameAppendOption value"});
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 protected:
   FileSinkConfig _config;
